@@ -1,20 +1,16 @@
 import { SearchX } from 'lucide-react';
 export function EmptyState({
-  title = 'No results found',
-  description = 'Try a different search or clear your filters.',
+  title = 'No results',
+  description = 'Try a different search or clear the filters.',
 }: {
   title?: string;
   description?: string;
 }) {
   return (
-    <div className="col-span-full rounded-xl border border-dashed bg-surface/50 py-16 text-center">
-      <SearchX
-        className="mx-auto mb-4 text-muted"
-        size={28}
-        aria-hidden="true"
-      />
-      <h2 className="font-medium">{title}</h2>
-      <p className="mt-2 text-sm text-muted">{description}</p>
+    <div className="glass col-span-full flex flex-col items-center rounded-3xl px-6 py-16 text-center">
+      <SearchX size={28} aria-hidden="true" className="text-muted" />
+      <h2 className="mt-4 text-lg font-semibold">{title}</h2>
+      <p className="mt-1 text-sm text-muted">{description}</p>
     </div>
   );
 }

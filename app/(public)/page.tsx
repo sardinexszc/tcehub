@@ -1,118 +1,205 @@
 import Link from 'next/link';
-import { ArrowUpRight, Check } from 'lucide-react';
-import { Hero } from '@/components/hero';
-import { SectionHeading } from '@/components/section-heading';
+import { ArrowRight } from 'lucide-react';
+import { HomeHero } from '@/components/home/hero';
+import { GenerationExplorer } from '@/components/home/generation-explorer';
+import { GalleryStrip } from '@/components/home/gallery-strip';
+import { VideoFeature } from '@/components/home/video-feature';
 import { ShopCard } from '@/components/shop-card';
-import { JournalCard, EventRow, GalleryCard } from '@/components/content-cards';
+import { SectionHeading } from '@/components/section-heading';
+import {
+  JournalCard,
+  EventRow,
+  GuideRow,
+  time,
+  weekday,
+} from '@/components/content-cards';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal';
 import { Button } from '@/components/ui/button';
-import { shops, journals, events, galleries, demoToday } from '@/lib/mock-data';
+import {
+  shops,
+  journals,
+  events,
+  galleries,
+  guides,
+  demoToday,
+} from '@/lib/mock-data';
+import { generationInfo } from '@/lib/generations';
+import { formatDate } from '@/lib/utils';
 import { SEO } from '@/components/seo';
 export const metadata = SEO(
-  'Every generation. One community.',
-  'Explore Camry shops, build journals, events, and photo stories.',
+  'Camry shops, meets, and build journals',
+  'Find Camry specialist shops, upcoming meets, owners’ build journals, and ownership guides for every generation.',
   '/',
 );
+const DAY = 86_400_000;
 export default function Home() {
+  const upcoming = events
+    .filter((e) => e.date >= demoToday)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const next = upcoming[0];
+  const [lead, ...moreJournals] = journals;
+  const counts = Object.fromEntries(
+    generationInfo.map((g) => [
+      g.code,
+      {
+        shops: shops.filter((s) => s.generations.includes(g.code)).length,
+        guides: guides.filter((x) => x.generation === g.code).length,
+      },
+    ]),
+  );
   return (
     <>
-      <Hero />
+      <HomeHero
+        next={next}
+        daysToNext={
+          next
+            ? Math.max(
+                0,
+                Math.round(
+                  (new Date(next.date).getTime() -
+                    new Date(demoToday).getTime()) /
+                    DAY,
+                ),
+              )
+            : 0
+        }
+        nextLabel={
+          next
+            ? `${weekday(next.date)}, ${formatDate(next.date)} · ${time(next.date)}`
+            : ''
+        }
+        stats={[
+          { label: 'Shops', value: shops.length, href: '/shops' },
+          { label: 'Meets', value: upcoming.length, href: '/events' },
+          { label: 'Journals', value: journals.length, href: '/journals' },
+        ]}
+      />
       <div className="container-shell">
-        <section className="section-space mt-6 border-t md:mt-10">
+        <section id="generations" className="section-space scroll-mt-24">
           <SectionHeading
-            kicker="The right people for your car"
-            title="Specialists worth knowing"
-            href="/shops"
-            linkLabel="Explore all shops"
+            kicker="Pick your car"
+            title="Every generation, XV10 to XV80"
+            href="/generations"
+            linkLabel="All generations"
           />
-          <div className="content-grid">
-            {shops
-              .filter((s) => s.featured)
-              .map((s) => (
-                <ShopCard key={s.id} shop={s} />
-              ))}
-          </div>
+          <Reveal>
+            <GenerationExplorer items={generationInfo} counts={counts} />
+          </Reveal>
         </section>
-        <section className="section-space border-t">
+        <section className="section-space" aria-label="Upcoming meets">
           <SectionHeading
-            kicker="See you out there"
-            title="The next gatherings"
+            kicker="Calendar"
+            title="Upcoming meets"
             href="/events"
             linkLabel="Full calendar"
           />
-          <div className="hairline-grid">
-            {events
-              .filter((e) => e.date >= demoToday)
-              .sort((a, b) => a.date.localeCompare(b.date))
-              .slice(0, 4)
-              .map((e) => (
-                <EventRow key={e.id} event={e} />
-              ))}
-          </div>
+          <Stagger className="grid gap-3">
+            {upcoming.slice(0, 4).map((e) => (
+              <StaggerItem key={e.id}>
+                <EventRow event={e} />
+              </StaggerItem>
+            ))}
+          </Stagger>
         </section>
-        <section className="section-space border-t">
+        <section className="section-space" aria-label="Build journals">
           <SectionHeading
-            kicker="Behind the build"
-            title="Stories from the driver’s seat"
+            kicker="From the garage"
+            title="Build journals"
             href="/journals"
+            linkLabel="All journals"
           />
-          <div className="content-grid">
-            {journals.slice(0, 3).map((j) => (
-              <JournalCard key={j.id} journal={j} />
+          <Reveal>
+            <JournalCard journal={lead} lead />
+          </Reveal>
+          <Stagger className="content-grid mt-5">
+            {moreJournals.slice(0, 3).map((j) => (
+              <StaggerItem key={j.id}>
+                <JournalCard journal={j} />
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </section>
-        <section className="section-space border-t">
+        <section className="section-space" aria-label="Featured shops">
           <SectionHeading
-            kicker="Captured by the community"
-            title="A few moments worth keeping"
-            href="/galleries"
+            kicker="Directory"
+            title="Featured shops"
+            href="/shops"
+            linkLabel={`Browse all ${shops.length} shops`}
           />
-          <div className="content-grid">
-            {galleries.slice(0, 3).map((g) => (
-              <GalleryCard key={g.id} gallery={g} />
-            ))}
-          </div>
+          <Stagger className="content-grid">
+            {shops
+              .filter((s) => s.featured)
+              .map((s) => (
+                <StaggerItem key={s.id}>
+                  <ShopCard shop={s} />
+                </StaggerItem>
+              ))}
+          </Stagger>
         </section>
-        <section
-          aria-labelledby="submit-title"
-          className="hairline-grid mb-16 md:grid-cols-[1.4fr_1fr]"
-        >
-          <div className="flex flex-col justify-between gap-8 p-6 md:p-10">
-            <div>
-              <p className="eyebrow">Help the community grow</p>
-              <h2
-                id="submit-title"
-                className="mt-5 text-3xl font-medium tracking-[-0.03em] md:text-4xl"
-              >
-                Know a great Camry shop?
+      </div>
+      <section
+        className="container-shell section-space pt-0"
+        aria-label="Featured car"
+      >
+        <VideoFeature />
+      </section>
+      <section className="section-space" aria-label="Galleries">
+        <div className="container-shell">
+          <SectionHeading
+            kicker="Drag to browse"
+            title="Galleries"
+            href="/galleries"
+            linkLabel="All galleries"
+          />
+        </div>
+        <div className="pl-4 sm:pl-6 md:pl-8 xl:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+          <GalleryStrip galleries={galleries} />
+        </div>
+      </section>
+      <div className="container-shell">
+        <div className="section-space grid gap-5 lg:grid-cols-[1.1fr_1fr]">
+          <Reveal className="glass rounded-3xl p-4 md:p-6">
+            <div className="mb-2 flex items-center justify-between px-3 pt-2">
+              <h2 className="section-title text-2xl md:text-3xl">
+                Ownership guides
               </h2>
-              <p className="mt-3 max-w-md leading-7 text-muted">
-                Share a specialist you’d recommend to a fellow owner.
+              <Link href="/guides" className="text-link group">
+                All guides
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
+            {guides.slice(0, 5).map((g) => (
+              <GuideRow key={g.id} guide={g} />
+            ))}
+          </Reveal>
+          <Reveal
+            delay={0.1}
+            className="glass glow-border flex flex-col justify-between gap-8 rounded-3xl p-8 md:p-10"
+          >
+            <div>
+              <p className="eyebrow">Help the directory grow</p>
+              <h2 className="display text-gradient mt-4 text-4xl md:text-5xl">
+                Know a shop that does good work on Camrys?
+              </h2>
+              <p className="mt-4 max-w-md leading-7 text-muted">
+                Send us the name, city, and what they did for your car. We check
+                every submission before it goes into the directory.
               </p>
             </div>
-            <Button asChild className="w-fit">
-              <Link href="/contact#submit-shop">
-                Submit a Shop
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-          <ul className="grid gap-px bg-border">
-            {[
-              'Name and city of the shop',
-              'Services and Camry generations',
-              'Why you’d send a friend there',
-            ].map((item) => (
-              <li
-                key={item}
-                className="flex items-center justify-between gap-4 bg-surface px-6 py-5 text-sm md:px-8"
-              >
-                {item}
-                <Check size={16} aria-hidden="true" className="shrink-0" />
-              </li>
-            ))}
-          </ul>
-        </section>
+            <div className="flex flex-wrap gap-3">
+              <Button asChild className="h-12 px-6">
+                <Link href="/contact#submit-shop">Submit a shop</Link>
+              </Button>
+              <Button asChild variant="outline" className="h-12 px-6">
+                <Link href="/faq">How listings work</Link>
+              </Button>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </>
   );

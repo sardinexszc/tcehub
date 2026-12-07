@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { guides } from '@/lib/mock-data';
 import { SEO } from '@/components/seo';
+import { Stagger, StaggerItem } from '@/components/motion/reveal';
 import { ArticlePage } from '@/components/article-page';
 import { SectionHeading } from '@/components/section-heading';
 import { GuideCard } from '@/components/content-cards';
@@ -31,22 +32,25 @@ export default async function Page({
     <ArticlePage
       title={item.title}
       cover={item.coverImage}
-      meta={'TCEHub Editorial · General ownership guidance'}
+      excerpt={item.excerpt}
+      byline="TCEHub Editorial"
       tags={[item.generation, item.category]}
       content={item.content}
       kind="Guides"
       toc={true}
     >
-      <section className="section-space mt-14 border-t">
-        <SectionHeading title="Keep exploring" />
-        <div className="content-grid">
+      <section className="section-space mt-10">
+        <SectionHeading title="More guides" href="/guides" />
+        <Stagger className="content-grid">
           {guides
             .filter((i) => i.id !== item.id)
             .slice(0, 3)
             .map((i) => (
-              <GuideCard key={i.id} guide={i} />
+              <StaggerItem key={i.id}>
+                <GuideCard guide={i} />
+              </StaggerItem>
             ))}
-        </div>
+        </Stagger>
       </section>
     </ArticlePage>
   );

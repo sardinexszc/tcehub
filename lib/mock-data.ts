@@ -1,3 +1,4 @@
+import { photo } from '@/lib/photos';
 export type Category =
   | 'parts'
   | 'repair'
@@ -75,6 +76,15 @@ export const generations = [
   'XV70',
   'XV80',
 ];
+export const generationYears: Record<string, string> = {
+  XV10: '1991 – 1996',
+  XV20: '1996 – 2001',
+  XV30: '2001 – 2006',
+  XV40: '2006 – 2011',
+  XV50: '2011 – 2017',
+  XV70: '2017 – 2024',
+  XV80: '2024 – present',
+};
 export const categories: Category[] = [
   'parts',
   'repair',
@@ -87,11 +97,46 @@ export const categories: Category[] = [
 export const demoToday = '2026-10-13T00:00:00+08:00';
 // All names, ratings, venues, dates, and contact details below are fictional demo data.
 // TODO: replace with Supabase query behind a server-only content repository.
-const photos = [
-  '/images/camry-studio.svg',
-  '/images/camry-road.svg',
-  '/images/camry-garage.svg',
-];
+const P = (...keys: (keyof typeof photo)[]) => keys.map((k) => photo[k].src);
+// Each content type gets its own rotation so neighbouring cards never repeat.
+const shopPhotos = P(
+  'garageLift',
+  'engine',
+  'wheelDark',
+  'taillight',
+  'frontQuarter',
+  'rainSide',
+  'rear',
+  'palmsRear',
+);
+const journalPhotos = P(
+  'sunset',
+  'rear',
+  'rainLot',
+  'sunsetPink',
+  'palmsSide',
+  'rainSide',
+);
+const eventPhotos = P(
+  'nightMeet',
+  'nightForecourt',
+  'sunsetPink',
+  'sunset',
+  'rainLot',
+  'palmsWide',
+  'nightCity',
+  'serviceBay',
+);
+const guidePhotos = P(
+  'frontQuarter',
+  'engine',
+  'palmsSide',
+  'rainSide',
+  'wheelDark',
+  'garageLift',
+);
+const pick = (list: string[], i: number, offset = 0) =>
+  list[(i + offset) % list.length];
 const shopNames = [
   'Apex Toyota Specialists',
   'Southline Auto Works',
@@ -148,28 +193,43 @@ export const shops: Shop[] = shopNames.map((name, i) => ({
   phone: '+63 000 000 0000',
   email: 'demo@example.com',
   hours: 'Monday–Saturday, 8:00 AM–5:00 PM',
-  images: [photos[i % 3], photos[(i + 1) % 3], photos[(i + 2) % 3]],
+  images: [pick(shopPhotos, i), pick(shopPhotos, i, 1), pick(shopPhotos, i, 2)],
   rating: 4.5 + (i % 5) / 10,
   featured: i < 3,
 }));
 const journalTitles = [
-  'A daily driver, thoughtfully rebuilt',
-  'Finding the balance: our XV50 story',
-  'An XV40 worth keeping',
-  'Small details. A big difference.',
-  'The long road to an OEM-plus XV70',
-  'Keeping a classic XV20 on the road',
+  'Rebuilding a 2004 XV30 as a daily driver',
+  'Two years with an XV50 hybrid',
+  'Why I kept my XV40 past 300,000 km',
+  'Refreshing XV70 headlights at home',
+  'The slow road to an OEM-plus XV70',
+  'Keeping a 1998 XV20 on the road',
+];
+const journalExcerpts = [
+  'New bushings, a timing-belt service, and a set of comfort tires turned a tired commuter into a car its owner trusts again.',
+  'Real-world fuel figures, the one battery scare, and what the dealer service plan did and didn’t cover.',
+  'A record of every repair since 2011, what each one cost, and why selling never made financial sense.',
+  'Yellowed lenses, a weekend, and a polishing kit. What worked, what didn’t, and how long the finish lasted.',
+  'Factory wheels from a higher trim, period-correct accessories, and nothing that can’t be undone.',
+  'Sourcing parts for a 28-year-old sedan: surplus shops, owner groups, and one very patient mechanic.',
+];
+const journalTags = [
+  ['XV30', 'Daily driver'],
+  ['XV50', 'Ownership'],
+  ['XV40', 'High mileage'],
+  ['XV70', 'DIY'],
+  ['XV70', 'OEM-plus'],
+  ['XV20', 'Classic'],
 ];
 export const journals: Journal[] = journalTitles.map((title, i) => ({
   id: `journal-${i}`,
   slug: `build-story-${i + 1}`,
   title,
-  excerpt:
-    'The decisions, lessons, and little details behind a Camry built to be driven.',
-  coverImage: photos[i % 3],
+  excerpt: journalExcerpts[i],
+  coverImage: pick(journalPhotos, i),
   author: ['Marco Reyes', 'TCEHub Editorial', 'Bea Santos'][i % 3],
   date: `2026-09-${String(26 - i * 3).padStart(2, '0')}T09:00:00+08:00`,
-  tags: [generations[i + 1], i % 2 ? 'OEM-plus' : 'Daily driver'],
+  tags: journalTags[i],
   content: `## The starting point
 A dependable daily driver was the goal. Before changing the look, we documented service history, inspected the tires, and made a list of maintenance priorities.
 ## The build
@@ -187,12 +247,21 @@ const eventTitles = [
   'September Coffee Run',
   'Northern Camry Gathering',
 ];
+const eventBlurbs = [
+  'Monthly morning meet. Park by generation, grab a coffee, and be gone before the lunch crowd.',
+  'Evening meet for south-side owners. Lit parking, food stalls nearby, and a short photo run after.',
+  'A 60 km cruise with one regroup stop. Route notes go out the week before.',
+  'End-of-year meet with a raffle for members and a group photo of every generation present.',
+  'Bring the car clean. Owners vote on best in class for each generation.',
+  'Classroom session in the morning, supervised laps in the afternoon. Helmets required.',
+  'A short coffee run to close out the rainy season.',
+  'Owners from Pampanga up to Baguio meet halfway for breakfast and a drive.',
+];
 export const events: Event[] = eventTitles.map((title, i) => ({
   id: `event-${i}`,
   slug: `community-event-${i + 1}`,
   title,
-  description:
-    'A relaxed community gathering for Camry owners and enthusiasts. Enjoy the cars, exchange build stories, and meet the people behind them. Respect the venue, keep noise down, and drive responsibly. This event and venue are demo content; no registration is available.',
+  description: `${eventBlurbs[i]} Respect the venue, keep noise down, and drive responsibly. This event and venue are demo content; registration isn’t available.`,
   date:
     [
       '2026-10-25',
@@ -209,24 +278,40 @@ export const events: Event[] = eventTitles.map((title, i) => ({
     'Demo Park, Alabang',
     'Sample Lakeside, Laguna',
   ][i % 3],
-  coverImage: photos[i % 3],
+  coverImage: pick(eventPhotos, i),
   type: (['meet', 'show', 'cruise', 'track'] as const)[i % 4],
 }));
-export const galleries: Gallery[] = [
-  'Morning light, good company',
-  'After dark in the city',
-  'Camrys by the coast',
-  'The details collection',
-  'Sunday at the garage',
-  'From every generation',
-].map((title, i) => ({
+const albums: [string, string[]][] = [
+  [
+    'Morning light, good company',
+    P('sunset', 'sunsetPink', 'palmsSide', 'palmsWide', 'palmsRear'),
+  ],
+  [
+    'After dark in the city',
+    P('nightMeet', 'nightCity', 'nightForecourt', 'nightHalo'),
+  ],
+  ['Caught in the rain', P('rainLot', 'rainSide', 'wheelDark', 'nightHalo')],
+  [
+    'The details collection',
+    P('taillight', 'wheelDark', 'engine', 'frontQuarter', 'rear'),
+  ],
+  [
+    'Sunday at the garage',
+    P('garageLift', 'serviceBay', 'engine', 'wheelDark'),
+  ],
+  [
+    'One XV40, every angle',
+    P('rear', 'palmsSide', 'frontQuarter', 'palmsRear', 'sunset', 'rainSide'),
+  ],
+];
+export const galleries: Gallery[] = albums.map(([title, images], i) => ({
   id: `gallery-${i}`,
   slug: `album-${i + 1}`,
   title,
-  coverImage: photos[i % 3],
-  images: [...photos, ...photos],
+  coverImage: images[0],
+  images,
   date: `2026-09-${String(24 - i * 2).padStart(2, '0')}T09:00:00+08:00`,
-  tags: ['Community', generations[i]],
+  tags: ['Community', 'XV40'],
 }));
 const guideTitles = [
   'Buying your first XV50',
@@ -240,9 +325,15 @@ export const guides: Guide[] = guideTitles.map((title, i) => ({
   id: `guide-${i}`,
   slug: `ownership-guide-${i + 1}`,
   title,
-  excerpt:
-    'A clear starting point for informed ownership, from first inspection to everyday upkeep.',
-  coverImage: photos[i % 3],
+  excerpt: [
+    'Which years to look at, what a fair asking price covers, and the paperwork to check before you pay.',
+    'A checklist you can bring to any seller, and when to hand the car to a mechanic instead.',
+    'Engines, trims, and the differences between local and imported units.',
+    'Suspension, cabin noise, and air-con: the three things that make an older Camry feel new again.',
+    'Sizes, load ratings, and why the cheapest set often costs more over two years.',
+    'How to keep receipts and service notes so the next owner, and your mechanic, can trust them.',
+  ][i],
+  coverImage: pick(guidePhotos, i),
   generation: ['XV50', 'XV30', 'XV70', 'XV40', 'XV80', 'XV20'][i],
   category: i % 2 ? 'Maintenance' : 'Buying advice',
   content: `## Before you begin

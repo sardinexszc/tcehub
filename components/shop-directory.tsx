@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
-import { shops } from '@/lib/mock-data';
+import { useSearchParams } from 'next/navigation';
+import { AnimatePresence, motion } from 'motion/react';
+import { shops, generations } from '@/lib/mock-data';
 import { FilterBar, type Filters } from '@/components/filter-bar';
 import { ShopCard } from '@/components/shop-card';
 import { MapPlaceholder } from '@/components/map-placeholder';
@@ -13,8 +15,27 @@ const defaults: Filters = {
   generation: 'all',
   region: 'all',
 };
-export function ShopDirectory() {
-  const [filters, setFilters] = useState(defaults);
+/** Reads `?generation=XV40` (from the home lineup) as the starting filter. */
+export function ShopDirectoryFromURL() {
+  const generation = useSearchParams().get('generation');
+  return (
+    <ShopDirectory
+      key={generation}
+      initialGeneration={
+        generation && generations.includes(generation) ? generation : undefined
+      }
+    />
+  );
+}
+export function ShopDirectory({
+  initialGeneration,
+}: {
+  initialGeneration?: string;
+}) {
+  const [filters, setFilters] = useState({
+    ...defaults,
+    generation: initialGeneration ?? 'all',
+  });
   const [page, setPage] = useState(1);
   const filtered = shops.filter(
     (s) =>
@@ -38,22 +59,44 @@ export function ShopDirectory() {
         onChange={change}
         regions={[...new Set(shops.map((s) => s.region))]}
       />
-      <div className="mb-5 flex items-center justify-between">
-        <p role="status" className="text-sm text-muted">
-          {filtered.length} shops found · demo listings
+      <div className="mb-6 flex items-center justify-between">
+        <p role="status" className="text-sm">
+          <span className="font-semibold">{filtered.length}</span>{' '}
+          {filtered.length === 1 ? 'shop' : 'shops'}
+          <span className="text-muted"> · demo listings</span>
         </p>
-        <Button variant="ghost" size="sm" onClick={() => change(defaults)}>
-          Reset filters
+        <Button
+          variant="ghost"
+          size="sm"
+          className="text-muted hover:text-foreground"
+          onClick={() => change(defaults)}
+        >
+          Clear filters
         </Button>
       </div>
-      <div className="grid items-start gap-6 xl:grid-cols-[1fr_300px]">
+      <div className="grid items-start gap-10 xl:grid-cols-[1fr_300px]">
         <div>
-          <div className="grid gap-6 sm:grid-cols-2">
-            {filtered.slice((page - 1) * 6, page * 6).map((s) => (
-              <ShopCard key={s.id} shop={s} />
-            ))}
+          <motion.div layout className="grid gap-5 sm:grid-cols-2">
+            <AnimatePresence mode="popLayout">
+              {filtered.slice((page - 1) * 6, page * 6).map((s, i) => (
+                <motion.div
+                  key={s.id}
+                  layout
+                  initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{
+                    duration: 0.45,
+                    ease: [0.22, 1, 0.36, 1],
+                    delay: i * 0.04,
+                  }}
+                >
+                  <ShopCard shop={s} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
             {!filtered.length && <EmptyState />}
-          </div>
+          </motion.div>
           <Pagination
             page={page}
             total={Math.ceil(filtered.length / 6)}
@@ -61,11 +104,10 @@ export function ShopDirectory() {
           />
         </div>
         <aside className="xl:sticky xl:top-28">
-          <MapPlaceholder />
-          <p className="mt-3 text-xs leading-5 text-muted">
-            Browse by location now. Interactive pins will arrive with the map
-            integration.
-          </p>
+          <MapPlaceholder
+            label="Map view coming soon"
+            address="Until then, filter by region above."
+          />
         </aside>
       </div>
     </>

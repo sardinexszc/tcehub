@@ -1,66 +1,57 @@
 import Link from 'next/link';
-import { navigation } from '@/lib/navigation';
+import { navigation, secondaryNavigation } from '@/lib/navigation';
 import { Logo } from '@/components/logo';
+const columns = [
+  ['Explore', navigation],
+  [
+    'TCEHub',
+    [...secondaryNavigation, ['Submit a shop', '/contact#submit-shop']],
+  ],
+  [
+    'Legal',
+    [
+      ['Privacy', '/privacy'],
+      ['Terms of use', '/terms'],
+    ],
+  ],
+] as const;
 export function Footer() {
   return (
-    <footer className="mt-10 border-t bg-surface">
-      <div className="container-shell grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr]">
-        <div>
-          <Logo />
-          <p className="mt-6 max-w-sm text-2xl font-medium leading-tight tracking-[-0.03em]">
-            Good cars. Better company.
-          </p>
-          <p className="mt-3 max-w-sm text-sm leading-6 text-muted">
-            A home for every generation of Camry. Independent enthusiast
-            community, not affiliated with Toyota.
-          </p>
+    <footer className="container-shell mt-20 pb-6">
+      <div className="glass rounded-3xl">
+        <div className="grid gap-10 p-8 md:grid-cols-[1.6fr_1fr_1fr_1fr] md:p-10">
+          <div>
+            <Logo />
+            <p className="mt-5 max-w-xs text-sm leading-6 text-muted">
+              An independent directory and community site for Toyota Camry
+              owners in the Philippines. Not affiliated with Toyota Motor
+              Corporation.
+            </p>
+          </div>
+          {columns.map(([title, links]) => (
+            <div key={title}>
+              <h2 className="meta mb-4">{title}</h2>
+              <ul className="grid gap-2.5 text-sm">
+                {links.map(([label, href]) => (
+                  <li key={href}>
+                    <Link
+                      className="text-foreground/80 transition-colors hover:text-accent-soft"
+                      href={href}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div>
-          <h2 className="meta mb-5">Explore</h2>
-          <ul className="grid gap-3">
-            {navigation.map(([label, href]) => (
-              <li key={href}>
-                <Link
-                  className="text-sm text-foreground/80 transition-colors hover:text-foreground"
-                  href={href}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 px-8 py-5 text-xs text-muted md:px-10">
+          <span>© {new Date().getFullYear()} TCEHub</span>
+          <span>
+            Preview build. Listings, events, and stories are demo content.
+          </span>
         </div>
-        <div>
-          <h2 className="meta mb-5">The community</h2>
-          <ul className="grid gap-3 text-sm text-foreground/80">
-            <li>
-              <Link className="hover:text-foreground" href="/about">
-                About TCEHub
-              </Link>
-            </li>
-            <li>
-              <Link className="hover:text-foreground" href="/contact">
-                Get in touch
-              </Link>
-            </li>
-            <li>
-              <Link
-                className="hover:text-foreground"
-                href="/contact#submit-shop"
-              >
-                Submit a Shop
-              </Link>
-            </li>
-            <li className="text-muted">Facebook · coming soon</li>
-            <li className="text-muted">Instagram · coming soon</li>
-          </ul>
-        </div>
-      </div>
-      <div className="container-shell flex flex-wrap justify-between gap-3 border-t py-6 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-        <span>
-          © {new Date().getFullYear()} TCEHub · Toyota Camry Elite Hub
-        </span>
-        <span>Front-end preview · demo content</span>
       </div>
     </footer>
   );

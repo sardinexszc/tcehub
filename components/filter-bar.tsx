@@ -1,7 +1,6 @@
 'use client';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectTrigger,
@@ -53,17 +52,17 @@ export function FilterBar({
   regions: string[];
 }) {
   return (
-    <div className="mb-8 rounded-xl border bg-surface p-3 md:p-4">
+    <div className="glass mb-8 rounded-3xl p-3 md:p-4">
       <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr]">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-3.5 text-muted"
+            className="pointer-events-none absolute left-4 top-3.5 text-muted"
             size={17}
             aria-hidden="true"
           />
           <Input
             id="search"
-            className="pl-10 scroll-mt-28"
+            className="scroll-mt-28 pl-11"
             placeholder="Search shops or cities…"
             aria-label="Search shops"
             value={filters.search}
@@ -83,23 +82,21 @@ export function FilterBar({
           onChange={(region) => onChange({ ...filters, region })}
         />
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2 border-t pt-3 md:mt-4 md:pt-4">
-        <SlidersHorizontal
-          className="mr-2 text-muted"
-          size={15}
-          aria-hidden="true"
-        />
+      <div
+        role="group"
+        aria-label="Service"
+        className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3"
+      >
         {['all', ...categories].map((c) => (
-          <Button
+          <button
             key={c}
-            size="sm"
-            variant={filters.category === c ? 'default' : 'outline'}
+            type="button"
             aria-pressed={filters.category === c}
             onClick={() => onChange({ ...filters, category: c })}
-            className="capitalize"
+            className="chip capitalize"
           >
-            {c === 'all' ? 'All shops' : c}
-          </Button>
+            {c === 'all' ? 'All services' : c}
+          </button>
         ))}
       </div>
     </div>

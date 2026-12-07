@@ -1,22 +1,30 @@
+import { Reveal } from '@/components/motion/reveal';
 export function PageHeader({
-  kicker,
   title,
+  kicker,
   description,
+  aside,
 }: {
-  kicker: string;
   title: React.ReactNode;
+  kicker?: string;
   description?: string;
+  aside?: React.ReactNode;
 }) {
   return (
-    <header className="mb-10 grid gap-6 border-b pb-10 md:mb-12 md:grid-cols-[1.4fr_1fr] md:items-end md:pb-12">
-      <div>
-        <p className="eyebrow mb-5">{kicker}</p>
+    <header className="relative mb-10 grid gap-6 pb-2 pt-6 md:mb-14 md:grid-cols-[1.5fr_1fr] md:items-end md:pt-10">
+      <Reveal>
+        {kicker && <p className="eyebrow mb-4">{kicker}</p>}
         <h1 className="page-title">{title}</h1>
-      </div>
-      {description && (
-        <p className="max-w-md leading-7 text-muted md:justify-self-end">
-          {description}
-        </p>
+      </Reveal>
+      {(description || aside) && (
+        <Reveal delay={0.1} className="md:justify-self-end">
+          {description && (
+            <p className="max-w-md text-[15px] leading-7 text-muted">
+              {description}
+            </p>
+          )}
+          {aside}
+        </Reveal>
       )}
     </header>
   );

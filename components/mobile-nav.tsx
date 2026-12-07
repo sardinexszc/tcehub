@@ -3,10 +3,10 @@ import { useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
-import { navigation } from '@/lib/navigation';
-import { LogoMark } from '@/components/logo';
+import { Menu, X, ChevronRight } from 'lucide-react';
+import { navigation, secondaryNavigation } from '@/lib/navigation';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const path = usePathname();
@@ -23,57 +23,58 @@ export function MobileNav() {
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-foreground/40 backdrop-blur-sm" />
-        <Dialog.Content className="fixed right-0 top-0 z-50 flex h-dvh w-[min(340px,92vw)] flex-col border-l bg-background p-5">
-          <div className="flex items-center gap-2.5">
-            <LogoMark />
-            <Dialog.Title className="text-[17px] font-semibold tracking-[-0.03em]">
-              TCEHub
+        <Dialog.Overlay className="fixed inset-0 z-50 animate-fade-in bg-background/60 backdrop-blur-sm" />
+        <Dialog.Content className="glass-strong fixed bottom-3 right-3 top-3 z-50 flex w-[min(360px,calc(100vw-1.5rem))] animate-sheet-in flex-col rounded-3xl">
+          <div className="flex h-16 items-center justify-between px-5">
+            <Dialog.Title className="display text-2xl uppercase">
+              TCE<span className="text-accent-soft">Hub</span>
             </Dialog.Title>
+            <Dialog.Close asChild>
+              <Button variant="ghost" size="icon" aria-label="Close navigation">
+                <X size={20} aria-hidden="true" />
+              </Button>
+            </Dialog.Close>
           </div>
-          <Dialog.Description className="meta mt-3">
-            Toyota Camry Elite Hub
+          <Dialog.Description className="sr-only">
+            Site navigation
           </Dialog.Description>
-          <Dialog.Close asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute right-3 top-3"
-              aria-label="Close navigation"
-            >
-              <X size={20} aria-hidden="true" />
-            </Button>
-          </Dialog.Close>
-          <nav className="hairline-grid mt-8" aria-label="Mobile navigation">
-            {[...navigation, ['About', '/about'], ['Contact', '/contact']].map(
-              ([label, href], i) => {
-                const active = path.startsWith(href);
-                return (
-                  <Link
-                    key={href}
-                    href={href}
-                    aria-current={active ? 'page' : undefined}
-                    onClick={() => setOpen(false)}
-                    className={`flex items-center justify-between px-4 py-3.5 text-[15px] transition-colors ${active ? '!bg-accent font-medium' : 'hover:!bg-subtle'}`}
-                  >
-                    {label}
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-[10px] text-muted"
-                    >
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </Link>
-                );
-              },
-            )}
+          <nav
+            aria-label="Mobile navigation"
+            className="flex-1 overflow-y-auto px-3"
+          >
+            {[...navigation, ...secondaryNavigation].map(([label, href], i) => {
+              const active = path.startsWith(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setOpen(false)}
+                  style={{ animationDelay: `${i * 35}ms` }}
+                  className={cn(
+                    'flex animate-fade-in items-center justify-between rounded-xl px-3 py-3.5 text-[15px] font-semibold [animation-fill-mode:both]',
+                    active
+                      ? 'bg-white/10 text-foreground'
+                      : 'text-foreground/80 hover:bg-white/[0.06]',
+                  )}
+                >
+                  {label}
+                  <ChevronRight
+                    size={16}
+                    aria-hidden="true"
+                    className="text-muted"
+                  />
+                </Link>
+              );
+            })}
           </nav>
-          <Button asChild variant="ink" className="mt-auto w-full">
-            <Link href="/contact#submit-shop" onClick={() => setOpen(false)}>
-              Submit a Shop
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-          </Button>
+          <div className="p-4">
+            <Button asChild className="w-full">
+              <Link href="/contact#submit-shop" onClick={() => setOpen(false)}>
+                Submit a shop
+              </Link>
+            </Button>
+          </div>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

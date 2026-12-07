@@ -1,12 +1,17 @@
+import { altFor } from '@/lib/photos';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { events } from '@/lib/mock-data';
+import { CalendarPlus } from 'lucide-react';
+import { events, demoToday } from '@/lib/mock-data';
 import { formatDate } from '@/lib/utils';
 import { SEO } from '@/components/seo';
 import { Breadcrumbs } from '@/components/breadcrumbs';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MapPlaceholder } from '@/components/map-placeholder';
+import { SectionHeading } from '@/components/section-heading';
+import { InfoPanel } from '@/components/info-panel';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal';
+import { EventRow, time, weekday } from '@/components/content-cards';
 export function generateStaticParams() {
   return events.map(({ slug }) => ({ slug }));
 }
@@ -29,53 +34,102 @@ export default async function Page({
   const { slug } = await params;
   const e = events.find((e) => e.slug === slug);
   if (!e) notFound();
+  const past = e.date < demoToday;
+  const others = events
+    .filter((x) => x.id !== e.id && x.date >= demoToday)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(0, 3);
   return (
-    <div className="container-shell py-10">
+    <div className="container-shell pb-8 pt-4">
       <Breadcrumbs
         items={[{ label: 'Events', href: '/events' }, { label: e.title }]}
       />
-      <Badge className="mb-5">{e.type}</Badge>
-      <h1 className="page-title">{e.title}</h1>
-      <div className="relative my-10 aspect-[16/7] overflow-hidden rounded-xl">
-        <Image
-          src={e.coverImage}
-          alt={`${e.title} illustrative placeholder`}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-      <div className="grid gap-10 md:grid-cols-[2fr_1fr]">
-        <div>
-          <h2 className="mb-4 text-2xl font-medium tracking-[-0.02em]">
-            About the gathering
-          </h2>
-          <p className="mb-8 leading-8 text-muted">{e.description}</p>
-          <MapPlaceholder label="Event location map coming soon" />
+      <Reveal className="relative overflow-hidden rounded-3xl border border-white/10">
+        <div className="relative aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9]">
+          <Image
+            src={e.coverImage}
+            alt={altFor(e.coverImage, e.title)}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         </div>
-        <aside className="h-fit rounded-xl border bg-surface p-6 md:sticky md:top-24">
-          <h2 className="text-lg font-medium tracking-[-0.02em]">
-            Event details
-          </h2>
-          <dl className="mt-6 space-y-5 text-sm">
-            <div>
-              <dt className="text-muted">Date & time</dt>
-              <dd className="mt-2">{formatDate(e.date)} · 7:00 AM PHT</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Location</dt>
-              <dd className="mt-2">{e.location}</dd>
-            </div>
-          </dl>
-          <Button disabled className="mt-8 w-full">
-            Add to Calendar · coming soon
-          </Button>
-          <p className="mt-3 text-xs text-muted">
-            Fictional event for interface preview.
+        <div className="absolute inset-x-0 bottom-0 p-5 md:p-8">
+          <p className="eyebrow">
+            {e.type}
+            {past && ' · Past event'}
           </p>
-        </aside>
+          <h1 className="page-title mt-3">{e.title}</h1>
+          <p className="mt-3 text-base text-foreground/85 md:text-lg">
+            {weekday(e.date)}, {formatDate(e.date)} · {time(e.date)} ·{' '}
+            {e.location}
+          </p>
+        </div>
+      </Reveal>
+      <div className="grid gap-8 py-10 lg:grid-cols-[1fr_360px]">
+        <div className="space-y-8">
+          <Reveal className="glass rounded-3xl p-6 md:p-8">
+            <h2 className="section-title text-2xl md:text-3xl">
+              What to expect
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-foreground/85">
+              {e.description}
+            </p>
+          </Reveal>
+          <Reveal>
+            <MapPlaceholder
+              label="Venue map coming soon"
+              address={e.location}
+            />
+          </Reveal>
+        </div>
+        <Reveal delay={0.15} className="h-fit lg:sticky lg:top-24">
+          <InfoPanel
+            title="Event details"
+            rows={[
+              ['Date', `${weekday(e.date)}, ${formatDate(e.date)}`],
+              ['Time', `${time(e.date)} PHT`],
+              ['Venue', e.location],
+              [
+                'Type',
+                <span key="t" className="capitalize">
+                  {e.type}
+                </span>,
+              ],
+              ['Cost', 'Free (demo)'],
+            ]}
+          >
+            <Button asChild>
+              <a href={`/events/${e.slug}/calendar.ics`} download>
+                <CalendarPlus size={17} aria-hidden="true" />
+                Add to calendar
+              </a>
+            </Button>
+            <p className="text-xs text-muted">
+              Downloads an .ics file for Google Calendar, Apple Calendar, or
+              Outlook. Fictional event.
+            </p>
+          </InfoPanel>
+        </Reveal>
       </div>
+      {others.length > 0 && (
+        <section className="section-space">
+          <SectionHeading
+            title="Other upcoming meets"
+            href="/events"
+            linkLabel="Full calendar"
+          />
+          <Stagger className="grid gap-3">
+            {others.map((x) => (
+              <StaggerItem key={x.id}>
+                <EventRow event={x} />
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </section>
+      )}
     </div>
   );
 }
