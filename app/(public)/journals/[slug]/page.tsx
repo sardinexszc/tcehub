@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { journals } from '@/lib/mock-data';
 import { SEO } from '@/components/seo';
+import { Stagger, StaggerItem } from '@/components/motion/reveal';
 import { ArticlePage } from '@/components/article-page';
 import { SectionHeading } from '@/components/section-heading';
 import { JournalCard } from '@/components/content-cards';
@@ -41,14 +42,16 @@ export default async function Page({
     >
       <section className="section-space mt-10">
         <SectionHeading title="More journals" href="/journals" />
-        <div className="content-grid">
+        <Stagger className="content-grid">
           {journals
             .filter((i) => i.id !== item.id)
             .slice(0, 3)
             .map((i) => (
-              <JournalCard key={i.id} journal={i} />
+              <StaggerItem key={i.id}>
+                <JournalCard journal={i} />
+              </StaggerItem>
             ))}
-        </div>
+        </Stagger>
       </section>
     </ArticlePage>
   );

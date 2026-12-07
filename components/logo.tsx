@@ -1,28 +1,22 @@
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-export function Logo({
-  className,
-  descriptor = true,
-}: {
-  className?: string;
-  descriptor?: boolean;
-}) {
+export function Logo({ className }: { className?: string }) {
   return (
     <Link
       href="/"
       aria-label="TCEHub home"
-      className={cn('flex items-center gap-3', className)}
+      className={cn('group flex items-center gap-2.5', className)}
     >
-      <span className="display text-[28px] uppercase leading-none tracking-[-0.02em]">
-        TCE<span className="text-accent">Hub</span>
+      <span
+        aria-hidden="true"
+        className="relative grid size-9 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-accent to-[hsl(354_80%_30%)] shadow-[0_6px_20px_-6px_hsl(var(--accent)/0.8)] transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105"
+      >
+        <span className="display text-[15px] text-white">T</span>
+        <span className="absolute inset-x-0 top-0 h-1/2 bg-white/15" />
       </span>
-      {descriptor && (
-        <span className="hidden border-l border-foreground/20 pl-3 text-[11px] font-medium leading-tight opacity-70 sm:block">
-          Toyota Camry
-          <br />
-          Elite Hub
-        </span>
-      )}
+      <span className="display text-[22px] uppercase leading-none">
+        TCE<span className="text-accent-soft">Hub</span>
+      </span>
     </Link>
   );
 }

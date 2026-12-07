@@ -10,7 +10,7 @@ export function SelectTrigger({
 }: React.ComponentProps<typeof Primitive.Trigger>) {
   return (
     <Primitive.Trigger
-      className="flex h-11 w-full cursor-pointer items-center justify-between gap-3 rounded border border-foreground/20 bg-surface px-3 text-sm transition-colors hover:border-foreground/50"
+      className="flex h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.05] px-4 text-sm backdrop-blur-md transition-colors hover:border-white/20 data-[state=open]:border-accent-soft/60"
       {...props}
     >
       {children}
@@ -27,7 +27,8 @@ export function SelectContent({
     <Primitive.Portal>
       <Primitive.Content
         position="popper"
-        className="z-50 max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded border bg-surface p-1 shadow-lg"
+        sideOffset={6}
+        className="glass-strong z-50 max-h-72 min-w-[var(--radix-select-trigger-width)] animate-fade-in overflow-hidden rounded-xl p-1"
       >
         <Primitive.Viewport>{children}</Primitive.Viewport>
       </Primitive.Content>
@@ -40,7 +41,7 @@ export function SelectItem({
 }: React.ComponentProps<typeof Primitive.Item>) {
   return (
     <Primitive.Item
-      className="relative cursor-pointer rounded px-8 py-2 text-sm outline-none data-[highlighted]:bg-subtle data-[state=checked]:font-medium"
+      className="relative cursor-pointer rounded-lg px-8 py-2 text-sm outline-none data-[highlighted]:bg-white/10 data-[state=checked]:font-semibold"
       {...props}
     >
       <Primitive.ItemText>{children}</Primitive.ItemText>

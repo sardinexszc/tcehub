@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Input } from '@/components/ui/input';
+import { Input, fieldClass } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 const schema = z.object({
   name: z.string().trim().min(2, 'Enter your name.'),
@@ -22,7 +22,10 @@ export function ContactForm() {
     reset,
   } = useForm<Values>({ resolver: zodResolver(schema) });
   return done ? (
-    <div role="status" className="bg-subtle p-6 md:p-8">
+    <div
+      role="status"
+      className="rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-6 md:p-8"
+    >
       <h2 className="text-xl font-semibold">Form checked</h2>
       <p className="mt-3 leading-7 text-muted">
         This preview validated the form locally. Nothing was sent or saved.
@@ -87,7 +90,7 @@ export function ContactForm() {
         </label>
         <textarea
           id="message"
-          className="min-h-32 w-full rounded border border-foreground/20 bg-surface p-3 text-base transition-colors hover:border-foreground/50 aria-[invalid=true]:border-danger sm:text-sm"
+          className={`min-h-32 py-3 ${fieldClass}`}
           {...register('message')}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? 'message-error' : undefined}

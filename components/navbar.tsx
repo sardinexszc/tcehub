@@ -1,82 +1,91 @@
 'use client';
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { Search } from 'lucide-react';
 import { navigation } from '@/lib/navigation';
-import { events, demoToday } from '@/lib/mock-data';
-import { formatDate } from '@/lib/utils';
 import { MobileNav } from '@/components/mobile-nav';
+import { CommandPalette } from '@/components/command-palette';
 import { Logo } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-const nextEvent = events
-  .filter((e) => e.date >= demoToday)
-  .sort((a, b) => a.date.localeCompare(b.date))[0];
 export function Navbar() {
   const path = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 24));
+  const active = navigation.find(([, href]) => path.startsWith(href))?.[1];
+  const pill = hovered ?? active;
   return (
-    <>
-      {nextEvent && (
-        <div className="section-dark text-[13px]">
-          <div className="container-shell flex h-9 items-center justify-between gap-4">
-            <p className="truncate">
-              <span className="font-semibold">Next meet:</span>{' '}
-              {nextEvent.title} · {formatDate(nextEvent.date)} ·{' '}
-              <span className="opacity-70">{nextEvent.location}</span>
-            </p>
+    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-4">
+      <div
+        className={cn(
+          'mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-3 transition-all duration-500 ease-out sm:px-4',
+          scrolled
+            ? 'glass-strong h-14'
+            : 'h-16 border border-transparent bg-transparent',
+        )}
+      >
+        <Logo />
+        <nav
+          aria-label="Main navigation"
+          onMouseLeave={() => setHovered(null)}
+          className="hidden items-center lg:flex"
+        >
+          {navigation.map(([label, href]) => (
             <Link
-              href={`/events/${nextEvent.slug}`}
-              className="shrink-0 font-semibold underline-offset-4 hover:underline"
+              key={href}
+              href={href}
+              aria-current={active === href ? 'page' : undefined}
+              onMouseEnter={() => setHovered(href)}
+              className={cn(
+                'relative rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors',
+                active === href
+                  ? 'text-foreground'
+                  : 'text-foreground/70 hover:text-foreground',
+              )}
             >
-              Details
-            </Link>
-          </div>
-        </div>
-      )}
-      <header className="sticky top-0 z-40 border-b bg-background">
-        <div className="container-shell flex h-16 items-center justify-between gap-6">
-          <Logo />
-          <nav
-            aria-label="Main navigation"
-            className="hidden h-full items-stretch gap-7 lg:flex"
-          >
-            {navigation.map(([label, href]) => {
-              const active = path.startsWith(href);
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  aria-current={active ? 'page' : undefined}
+              {pill === href && (
+                <motion.span
+                  layoutId="nav-pill"
                   className={cn(
-                    '-mb-px flex items-center border-b-2 text-[13px] font-semibold uppercase tracking-[0.06em] transition-colors',
-                    active
-                      ? 'border-accent text-foreground'
-                      : 'border-transparent text-foreground/70 hover:text-foreground',
+                    'absolute inset-0 -z-10 rounded-full border',
+                    active === href && !hovered
+                      ? 'border-white/15 bg-white/[0.12]'
+                      : 'border-white/10 bg-white/[0.07]',
                   )}
-                >
-                  {label}
-                </Link>
-              );
-            })}
-          </nav>
-          <div className="flex items-center gap-1">
-            <Button asChild variant="ghost" size="icon">
-              <Link href="/shops#search" aria-label="Search shop directory">
-                <Search size={19} aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="ink"
-              size="sm"
-              className="hidden md:inline-flex"
-            >
-              <Link href="/contact#submit-shop">Submit a shop</Link>
-            </Button>
-            <MobileNav />
-          </div>
+                  transition={{ type: 'spring', stiffness: 400, damping: 34 }}
+                />
+              )}
+              {label}
+              {active === href && (
+                <span className="absolute inset-x-4 -bottom-px h-px bg-gradient-to-r from-transparent via-accent-soft to-transparent" />
+              )}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] pl-3 pr-2 text-[13px] text-muted transition-colors hover:border-white/25 hover:text-foreground"
+          >
+            <Search size={16} aria-hidden="true" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden rounded-md border border-white/15 px-1.5 text-[11px] md:inline">
+              ⌘K
+            </kbd>
+          </button>
+          <Button asChild size="sm" className="hidden md:inline-flex">
+            <Link href="/contact#submit-shop">Submit a shop</Link>
+          </Button>
+          <MobileNav />
         </div>
-      </header>
-    </>
+      </div>
+      <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} />
+    </header>
   );
 }

@@ -8,7 +8,7 @@ export default function PublicLayout({
   return (
     <>
       <Navbar />
-      <main id="main-content" className="min-h-[70vh]">
+      <main id="main-content" className="min-h-[70vh] pt-24">
         {children}
       </main>
       <Footer />

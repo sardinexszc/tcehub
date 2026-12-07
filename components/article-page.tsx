@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { ArticleContent, articleSections } from '@/components/article-content';
+import { ReadingProgress } from '@/components/reading-progress';
+import { TableOfContents } from '@/components/table-of-contents';
+import { Reveal } from '@/components/motion/reveal';
 export function ArticlePage({
   title,
   cover,
@@ -24,29 +27,22 @@ export function ArticlePage({
   toc?: boolean;
   children?: React.ReactNode;
 }) {
+  const sections = articleSections(content).map(({ id, title }) => ({
+    id,
+    title,
+  }));
+  const minutes = Math.max(1, Math.round(content.split(/\s+/).length / 200));
   return (
-    <article className="container-shell pb-8 pt-8">
+    <article className="container-shell pb-8 pt-4">
+      <ReadingProgress />
       <Breadcrumbs
         items={[
           { label: kind, href: `/${kind.toLowerCase()}` },
           { label: title },
         ]}
       />
-      <header className="max-w-4xl">
-        <p className="eyebrow">{tags.join(' · ')}</p>
-        <h1 className="display mt-3 text-4xl md:text-6xl">{title}</h1>
-        {excerpt && (
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted md:text-xl">
-            {excerpt}
-          </p>
-        )}
-        <p className="mt-6 border-t pt-4 text-sm">
-          By <span className="font-semibold">{byline}</span>
-          {date && <span className="text-muted"> · {date}</span>}
-        </p>
-      </header>
-      <figure className="my-10">
-        <div className="relative aspect-[16/9] overflow-hidden bg-subtle md:aspect-[21/9]">
+      <Reveal className="relative overflow-hidden rounded-3xl border border-white/10">
+        <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
           <Image
             src={cover}
             alt={`${title}, illustrative placeholder`}
@@ -55,36 +51,42 @@ export function ArticlePage({
             sizes="100vw"
             className="object-cover"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         </div>
-        <figcaption className="mt-2 text-xs text-muted">
-          Illustration. Replace with the owner’s photography.
-        </figcaption>
-      </figure>
+        <header className="absolute inset-x-0 bottom-0 max-w-4xl p-5 md:p-10">
+          <p className="eyebrow">{tags.join(' · ')}</p>
+          <h1 className="display text-gradient mt-3 text-4xl md:text-6xl">
+            {title}
+          </h1>
+        </header>
+      </Reveal>
       <div
-        className={`grid gap-12 ${toc ? 'max-w-5xl lg:grid-cols-[200px_1fr]' : 'max-w-2xl'}`}
+        className={`mt-10 grid gap-10 ${toc ? 'lg:grid-cols-[260px_1fr]' : ''}`}
       >
         {toc && (
           <aside className="h-fit lg:sticky lg:top-24">
-            <h2 className="meta mb-3">In this guide</h2>
-            <nav
-              aria-label="Table of contents"
-              className="grid border-l-2 text-sm"
-            >
-              {articleSections(content).map((s) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="-ml-0.5 border-l-2 border-transparent py-1.5 pl-3 text-muted hover:border-accent hover:text-foreground"
-                >
-                  {s.title}
-                </a>
-              ))}
-            </nav>
+            <TableOfContents sections={sections} />
           </aside>
         )}
-        <div className="max-w-2xl">
-          <ArticleContent content={content} />
-        </div>
+        <Reveal className="max-w-2xl">
+          {excerpt && (
+            <p className="text-xl leading-8 text-foreground/90 md:text-2xl md:leading-9">
+              {excerpt}
+            </p>
+          )}
+          <p className="glass mt-6 inline-flex flex-wrap items-center gap-x-2 rounded-full px-4 py-2 text-sm">
+            By <span className="font-semibold">{byline}</span>
+            {date && <span className="text-muted">· {date}</span>}
+            <span className="text-muted">· {minutes} min read</span>
+          </p>
+          <div className="mt-10">
+            <ArticleContent content={content} />
+          </div>
+          <p className="mt-10 text-xs text-muted">
+            Illustrations are placeholders. Replace with the owner’s
+            photography.
+          </p>
+        </Reveal>
       </div>
       {children}
     </article>

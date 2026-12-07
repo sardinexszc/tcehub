@@ -109,7 +109,7 @@ export function AdminDataTable({
           table.setPageIndex(0);
         }}
       />
-      <div className="overflow-x-auto border-t-2 border-foreground">
+      <div className="glass overflow-x-auto rounded-2xl">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="border-b">
             {table.getHeaderGroups().map((h) => (
@@ -137,7 +137,7 @@ export function AdminDataTable({
             {table.getRowModel().rows.map((r) => (
               <tr
                 key={r.id}
-                className="border-b transition-colors last:border-0 hover:bg-subtle/50"
+                className="border-b transition-colors last:border-0 hover:bg-white/[0.04]"
               >
                 {r.getVisibleCells().map((c) => (
                   <td key={c.id} className="p-4">

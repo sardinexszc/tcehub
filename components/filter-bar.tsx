@@ -1,7 +1,6 @@
 'use client';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectTrigger,
@@ -53,17 +52,17 @@ export function FilterBar({
   regions: string[];
 }) {
   return (
-    <div className="mb-8">
+    <div className="glass mb-8 rounded-3xl p-3 md:p-4">
       <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr]">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-3.5 text-muted"
+            className="pointer-events-none absolute left-4 top-3.5 text-muted"
             size={17}
             aria-hidden="true"
           />
           <Input
             id="search"
-            className="pl-10 scroll-mt-28"
+            className="scroll-mt-28 pl-11"
             placeholder="Search shops or cities…"
             aria-label="Search shops"
             value={filters.search}
@@ -86,19 +85,18 @@ export function FilterBar({
       <div
         role="group"
         aria-label="Service"
-        className="mt-4 flex flex-wrap items-center gap-2"
+        className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3"
       >
         {['all', ...categories].map((c) => (
-          <Button
+          <button
             key={c}
-            size="sm"
-            variant={filters.category === c ? 'ink' : 'outline'}
+            type="button"
             aria-pressed={filters.category === c}
             onClick={() => onChange({ ...filters, category: c })}
-            className="capitalize"
+            className="chip capitalize"
           >
             {c === 'all' ? 'All services' : c}
-          </Button>
+          </button>
         ))}
       </div>
     </div>

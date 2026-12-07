@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { AnimatePresence, motion } from 'motion/react';
 import { shops, generations } from '@/lib/mock-data';
 import { FilterBar, type Filters } from '@/components/filter-bar';
 import { ShopCard } from '@/components/shop-card';
@@ -58,7 +59,7 @@ export function ShopDirectory({
         onChange={change}
         regions={[...new Set(shops.map((s) => s.region))]}
       />
-      <div className="mb-6 flex items-center justify-between border-b pb-3">
+      <div className="mb-6 flex items-center justify-between">
         <p role="status" className="text-sm">
           <span className="font-semibold">{filtered.length}</span>{' '}
           {filtered.length === 1 ? 'shop' : 'shops'}
@@ -67,7 +68,7 @@ export function ShopDirectory({
         <Button
           variant="ghost"
           size="sm"
-          className="underline underline-offset-4"
+          className="text-muted hover:text-foreground"
           onClick={() => change(defaults)}
         >
           Clear filters
@@ -75,12 +76,27 @@ export function ShopDirectory({
       </div>
       <div className="grid items-start gap-10 xl:grid-cols-[1fr_300px]">
         <div>
-          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
-            {filtered.slice((page - 1) * 6, page * 6).map((s) => (
-              <ShopCard key={s.id} shop={s} />
-            ))}
+          <motion.div layout className="grid gap-5 sm:grid-cols-2">
+            <AnimatePresence mode="popLayout">
+              {filtered.slice((page - 1) * 6, page * 6).map((s, i) => (
+                <motion.div
+                  key={s.id}
+                  layout
+                  initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{
+                    duration: 0.45,
+                    ease: [0.22, 1, 0.36, 1],
+                    delay: i * 0.04,
+                  }}
+                >
+                  <ShopCard shop={s} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
             {!filtered.length && <EmptyState />}
-          </div>
+          </motion.div>
           <Pagination
             page={page}
             total={Math.ceil(filtered.length / 6)}

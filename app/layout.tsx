@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Archivo } from 'next/font/google';
 import { siteUrl } from '@/components/seo';
+import { Aurora } from '@/components/motion/aurora';
+import { MotionProvider } from '@/components/motion/providers';
 import './globals.css';
 // Variable width axis gives condensed headlines and normal-width body text from one family.
 const archivo = Archivo({
@@ -18,8 +20,8 @@ export const metadata: Metadata = {
     'Discover Camry specialists, build journals, community events, and ownership guides.',
 };
 export const viewport: Viewport = {
-  themeColor: '#FFFFFF',
-  colorScheme: 'light',
+  themeColor: '#090B11',
+  colorScheme: 'dark',
 };
 export default function RootLayout({
   children,
@@ -31,11 +33,12 @@ export default function RootLayout({
       <body className={`${archivo.variable}`}>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-accent focus:p-3 focus:text-accent-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:p-3 focus:text-accent-foreground"
         >
           Skip to content
         </a>
-        {children}
+        <Aurora />
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

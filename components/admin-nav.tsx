@@ -7,6 +7,7 @@ import {
   NotebookPen,
   CalendarDays,
   Images,
+  BookOpen,
   Settings,
   ArrowUpRight,
 } from 'lucide-react';
@@ -17,12 +18,13 @@ const links = [
   ['Journals', '/admin/journals', NotebookPen],
   ['Events', '/admin/events', CalendarDays],
   ['Galleries', '/admin/galleries', Images],
+  ['Guides', '/admin/guides', BookOpen],
   ['Settings', '/admin/settings', Settings],
 ] as const;
 export function AdminNav() {
   const path = usePathname();
   return (
-    <aside className="border-b bg-surface p-4 md:sticky md:top-0 md:flex md:h-dvh md:w-64 md:shrink-0 md:flex-col md:border-b-0 md:border-r md:p-5">
+    <aside className="glass-strong border-b border-white/10 p-4 md:sticky md:top-0 md:flex md:h-dvh md:w-64 md:shrink-0 md:flex-col md:border-b-0 md:border-r md:border-white/10 md:p-5">
       <Logo />
       <p className="mb-6 mt-3 text-xs text-muted md:mb-8">
         Content workspace (demo)
@@ -38,7 +40,7 @@ export function AdminNav() {
               key={href}
               href={href}
               aria-current={active ? 'page' : undefined}
-              className={`flex shrink-0 items-center gap-3 border-l-2 px-3 py-2.5 text-sm transition-colors ${active ? 'border-accent bg-subtle font-semibold text-foreground' : 'border-transparent text-muted hover:bg-subtle hover:text-foreground'}`}
+              className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${active ? 'bg-accent/15 font-semibold text-foreground ring-1 ring-accent/40' : 'text-muted hover:bg-white/[0.05] hover:text-foreground'}`}
             >
               <Icon size={17} aria-hidden="true" />
               {label}

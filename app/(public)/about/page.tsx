@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { SEO } from '@/components/seo';
 import { PageHeader } from '@/components/page-header';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal';
 export const metadata = SEO(
   'About',
   'What TCEHub is, what you’ll find here, and how shops are listed.',
@@ -52,7 +53,10 @@ export default function About() {
             services offered and the generations the shop works on.
           </p>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden bg-subtle">
+        <Reveal
+          delay={0.1}
+          className="glass relative aspect-[4/3] overflow-hidden rounded-3xl"
+        >
           <Image
             src="/images/scene-dusk.svg"
             alt="Illustration of a Camry on an open road at dusk"
@@ -60,33 +64,43 @@ export default function About() {
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover"
           />
-        </div>
+        </Reveal>
       </div>
       <section aria-labelledby="whats-here" className="section-space mt-6">
-        <h2
-          id="whats-here"
-          className="section-title border-t-2 border-foreground pt-4"
-        >
-          What’s on the site
-        </h2>
-        <dl className="mt-8 grid gap-x-10 border-t md:grid-cols-2">
-          {sections.map(([title, body, href]) => (
-            <div key={title} className="border-b py-6">
-              <dt>
-                <Link
-                  href={href}
-                  className="group inline-flex items-center gap-1 text-lg font-semibold hover:text-accent"
-                >
-                  {title}
-                  <ChevronRight size={17} aria-hidden="true" />
-                </Link>
-              </dt>
-              <dd className="mt-2 max-w-md leading-7 text-muted">{body}</dd>
-            </div>
+        <Reveal>
+          <h2 id="whats-here" className="section-title">
+            What’s on the site
+          </h2>
+        </Reveal>
+        <Stagger className="mt-8 grid gap-4 md:grid-cols-2">
+          {sections.map(([title, body, href], i) => (
+            <StaggerItem key={title}>
+              <Link
+                href={href}
+                className="glass glass-hover group flex h-full gap-5 rounded-3xl p-6"
+              >
+                <span className="display text-3xl text-accent-soft">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span>
+                  <span className="flex items-center gap-1 text-lg font-semibold">
+                    {title}
+                    <ChevronRight
+                      size={17}
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-1"
+                    />
+                  </span>
+                  <span className="mt-2 block max-w-md leading-7 text-muted">
+                    {body}
+                  </span>
+                </span>
+              </Link>
+            </StaggerItem>
           ))}
-        </dl>
+        </Stagger>
       </section>
-      <p className="border-t pt-6 text-xs leading-5 text-muted">
+      <p className="border-t border-white/10 pt-6 text-xs leading-5 text-muted">
         TCEHub is an independent community project, not affiliated with or
         endorsed by Toyota Motor Corporation or Toyota Motor Philippines. This
         preview contains fictional demo content.
