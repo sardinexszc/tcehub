@@ -11,7 +11,7 @@ export function InfoPanel({
   return (
     <div className="glass rounded-3xl p-5 md:p-6">
       {title && <h2 className="mb-2 text-lg font-semibold">{title}</h2>}
-      <dl className="divide-y divide-white/10 text-sm">
+      <dl className="divide-y divide-ink/10 text-sm">
         {rows.map(([k, v]) => (
           <div key={k} className="grid grid-cols-[84px_1fr] gap-3 py-3">
             <dt className="text-muted">{k}</dt>

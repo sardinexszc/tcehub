@@ -54,8 +54,8 @@ export function MobileNav() {
                   className={cn(
                     'flex animate-fade-in items-center justify-between rounded-xl px-3 py-3.5 text-[15px] font-semibold [animation-fill-mode:both]',
                     active
-                      ? 'bg-white/10 text-foreground'
-                      : 'text-foreground/80 hover:bg-white/[0.06]',
+                      ? 'bg-ink/10 text-foreground'
+                      : 'text-foreground/80 hover:bg-ink/[0.06]',
                   )}
                 >
                   {label}

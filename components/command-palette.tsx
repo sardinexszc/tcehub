@@ -63,7 +63,7 @@ export function CommandPalette({
           className="glass-strong fixed left-1/2 top-[18vh] z-[60] w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 animate-fade-in overflow-hidden rounded-2xl"
         >
           <Dialog.Title className="sr-only">Search TCEHub</Dialog.Title>
-          <div className="flex items-center gap-3 border-b border-white/10 px-4">
+          <div className="flex items-center gap-3 border-b border-ink/10 px-4">
             <Search size={18} aria-hidden="true" className="text-muted" />
             <input
               autoFocus
@@ -81,9 +81,9 @@ export function CommandPalette({
               aria-activedescendant={
                 results[active] ? `palette-${active}` : undefined
               }
-              className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
+              className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-muted focus-visible:ring-0"
             />
-            <kbd className="hidden rounded-md border border-white/15 px-1.5 py-0.5 text-[11px] text-muted sm:block">
+            <kbd className="hidden rounded-md border border-ink/15 px-1.5 py-0.5 text-[11px] text-muted sm:block">
               Esc
             </kbd>
           </div>
@@ -103,7 +103,7 @@ export function CommandPalette({
                   onClick={() => go(r.href)}
                   className={cn(
                     'flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5',
-                    i === active && 'bg-white/10',
+                    i === active && 'bg-ink/10',
                   )}
                 >
                   <span className="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-[0.08em] text-accent-soft">
@@ -137,7 +137,7 @@ export function CommandPalette({
                   onClick={() =>
                     go(`/search?q=${encodeURIComponent(query.trim())}`)
                   }
-                  className="mt-1 w-full cursor-pointer rounded-xl px-3 py-2.5 text-left text-sm text-muted hover:bg-white/10 hover:text-foreground"
+                  className="mt-1 w-full cursor-pointer rounded-xl px-3 py-2.5 text-left text-sm text-muted hover:bg-ink/10 hover:text-foreground"
                 >
                   See all results for “{query.trim()}”
                 </button>

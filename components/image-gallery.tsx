@@ -34,7 +34,7 @@ export function ImageGallery({
             style={
               masonry ? { aspectRatio: ratioFor(src) ?? '4 / 3' } : undefined
             }
-            className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] ${masonry ? 'mb-4 break-inside-avoid' : i === 0 ? 'aspect-[4/3] md:aspect-auto' : 'aspect-[4/3]'}`}
+            className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-ink/10 bg-ink/[0.04] ${masonry ? 'mb-4 break-inside-avoid' : i === 0 ? 'aspect-[4/3] md:aspect-auto' : 'aspect-[4/3]'}`}
           >
             <Image
               src={src}

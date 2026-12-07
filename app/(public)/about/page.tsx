@@ -101,7 +101,7 @@ export default function About() {
           ))}
         </Stagger>
       </section>
-      <p className="border-t border-white/10 pt-6 text-xs leading-5 text-muted">
+      <p className="border-t border-ink/10 pt-6 text-xs leading-5 text-muted">
         TCEHub is an independent community project, not affiliated with or
         endorsed by Toyota Motor Corporation or Toyota Motor Philippines. This
         preview contains fictional demo content.

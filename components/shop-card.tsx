@@ -52,7 +52,7 @@ export function ShopCard({ shop }: { shop: Shop }) {
             {shop.generations.map((g) => (
               <span
                 key={g}
-                className="rounded-full border border-white/10 px-2 py-0.5 text-[11px] font-medium text-foreground/75"
+                className="rounded-full border border-ink/10 px-2 py-0.5 text-[11px] font-medium text-foreground/75"
               >
                 {g}
               </span>

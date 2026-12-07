@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     'Discover Camry specialists, build journals, community events, and ownership guides.',
 };
 export const viewport: Viewport = {
-  themeColor: '#090B11',
-  colorScheme: 'dark',
+  themeColor: '#F9F8F5',
+  colorScheme: 'light',
 };
 export default function RootLayout({
   children,

@@ -40,26 +40,26 @@ export function CoverArt({
     <div
       role="img"
       aria-label={alt}
-      className="absolute inset-0 overflow-hidden bg-[hsl(230_18%_9%)]"
+      className="absolute inset-0 overflow-hidden bg-subtle"
     >
       <div
         aria-hidden="true"
         className={`absolute inset-0 ${zoom ? 'transition-transform duration-700 ease-out group-hover:scale-105' : ''}`}
         style={{
-          backgroundImage: `radial-gradient(120% 90% at ${x}% 0%, hsl(352 80% 45% / 0.38), transparent 60%), radial-gradient(90% 80% at ${100 - x}% 100%, hsl(220 70% 45% / 0.22), transparent 65%), linear-gradient(hsl(0 0% 100% / 0.05) 1px, transparent 1px), linear-gradient(90deg, hsl(0 0% 100% / 0.05) 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(120% 90% at ${x}% 0%, hsl(352 80% 55% / 0.22), transparent 60%), radial-gradient(90% 80% at ${100 - x}% 100%, hsl(215 80% 55% / 0.14), transparent 65%), linear-gradient(hsl(var(--ink) / 0.06) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--ink) / 0.06) 1px, transparent 1px)`,
           backgroundSize: '100% 100%, 100% 100%, 32px 32px, 32px 32px',
         }}
       />
       <span
         aria-hidden="true"
-        className="display absolute -bottom-[0.12em] right-3 select-none text-[clamp(4.5rem,11vw,8.5rem)] leading-none text-transparent [-webkit-text-stroke:1.5px_hsl(0_0%_100%/0.22)]"
+        className="display absolute -bottom-[0.12em] right-3 select-none text-[clamp(4.5rem,11vw,8.5rem)] leading-none text-transparent [-webkit-text-stroke:1.5px_hsl(var(--ink)/0.22)]"
       >
         {label}
       </span>
       {sub && (
         <span
           aria-hidden="true"
-          className="absolute left-4 top-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55"
+          className="absolute left-4 top-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted"
         >
           {sub}
         </span>

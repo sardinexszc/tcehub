@@ -52,7 +52,7 @@ export function SearchResults({ initial = '' }: { initial?: string }) {
         <div
           role="group"
           aria-label="Filter by type"
-          className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3"
+          className="mt-3 flex flex-wrap gap-2 border-t border-ink/10 pt-3"
         >
           {(['All', ...kinds] as const).map((k) => {
             const n =

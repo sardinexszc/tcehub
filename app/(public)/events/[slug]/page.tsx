@@ -44,7 +44,7 @@ export default async function Page({
       <Breadcrumbs
         items={[{ label: 'Events', href: '/events' }, { label: e.title }]}
       />
-      <Reveal className="relative overflow-hidden rounded-3xl border border-white/10">
+      <Reveal className="theme-dark relative overflow-hidden rounded-3xl border border-ink/10 bg-background">
         <div className="relative aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9]">
           <Image
             src={e.coverImage}
