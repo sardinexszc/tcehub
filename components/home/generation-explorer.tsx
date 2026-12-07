@@ -30,7 +30,7 @@ export function GenerationExplorer({
       <div
         role="tablist"
         aria-label="Camry generations"
-        className="flex gap-1 overflow-x-auto border-b border-white/10 p-2 [scrollbar-width:none]"
+        className="flex gap-1 overflow-x-auto border-b border-ink/10 p-2 [scrollbar-width:none]"
       >
         {items.map((x, i) => (
           <button
@@ -53,7 +53,7 @@ export function GenerationExplorer({
             {code === x.code && (
               <motion.span
                 layoutId="gen-pill"
-                className="absolute inset-0 -z-10 rounded-2xl border border-white/15 bg-gradient-to-b from-white/[0.14] to-white/[0.04]"
+                className="absolute inset-0 -z-10 rounded-2xl border border-ink/15 bg-surface shadow-[0_8px_24px_-12px_rgb(20_24_40/0.3)]"
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}
               />
             )}
@@ -93,7 +93,7 @@ export function GenerationExplorer({
                 {g.engines.map((e) => (
                   <li
                     key={e}
-                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs"
+                    className="rounded-full border border-ink/10 bg-ink/[0.04] px-3 py-1 text-xs"
                   >
                     {e}
                   </li>
@@ -110,7 +110,7 @@ export function GenerationExplorer({
                 ).map(([label, n]) => (
                   <div
                     key={label}
-                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+                    className="rounded-2xl border border-ink/10 bg-ink/[0.04] p-4"
                   >
                     <dt className="text-xs text-muted">{label}</dt>
                     <dd>

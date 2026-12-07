@@ -18,7 +18,7 @@ const columns = [
 export function Footer() {
   return (
     <footer className="container-shell mt-20 pb-6">
-      <div className="glass rounded-3xl">
+      <div className="theme-dark rounded-3xl border border-ink/10 bg-background shadow-[0_30px_80px_-40px_rgb(20_24_40/0.5)]">
         <div className="grid gap-10 p-8 md:grid-cols-[1.6fr_1fr_1fr_1fr] md:p-10">
           <div>
             <Logo />
@@ -46,7 +46,7 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 px-8 py-5 text-xs text-muted md:px-10">
+        <div className="flex flex-wrap justify-between gap-3 border-t border-ink/10 px-8 py-5 text-xs text-muted md:px-10">
           <span>© {new Date().getFullYear()} TCEHub</span>
           <span>
             Early preview: listings, events, and stories are examples until

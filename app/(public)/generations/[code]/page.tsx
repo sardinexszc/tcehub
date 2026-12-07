@@ -113,7 +113,7 @@ export default async function GenerationPage({
           as="figure"
           className="glass mt-8 grid items-center gap-6 overflow-hidden rounded-3xl p-4 md:grid-cols-[1.1fr_1fr] md:gap-10 md:p-6"
         >
-          <div className="overflow-hidden rounded-2xl border border-white/10">
+          <div className="overflow-hidden rounded-2xl border border-ink/10">
             <Image
               src={stxncedArt.src}
               alt={stxncedArt.alt}

@@ -14,7 +14,7 @@ export function MapPlaceholder({
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.06)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]"
+        className="absolute inset-0 bg-[linear-gradient(hsl(var(--ink)/0.06)_1px,transparent_1px),linear-gradient(90deg,hsl(var(--ink)/0.06)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]"
       />
       <span
         aria-hidden="true"
@@ -23,7 +23,7 @@ export function MapPlaceholder({
         <span className="absolute -inset-4 animate-ping rounded-full bg-accent/30" />
         <MapPin size={30} className="relative fill-accent text-white" />
       </span>
-      <p className="glass-chip relative rounded-xl px-3 py-2 text-[13px]">
+      <p className="glass relative rounded-xl px-3 py-2 text-[13px]">
         <span className="font-semibold">{label}</span>
         {address && <span className="block text-muted">{address}</span>}
       </p>

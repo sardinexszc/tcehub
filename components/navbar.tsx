@@ -23,6 +23,8 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-4">
       <div
         className={cn(
+          // Over the home page's dark photo hero, use light text until scrolled.
+          path === '/' && !scrolled && 'theme-dark',
           'mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-3 transition-all duration-500 ease-out sm:px-4',
           scrolled
             ? 'glass-strong h-14'
@@ -54,8 +56,8 @@ export function Navbar() {
                   className={cn(
                     'absolute inset-0 -z-10 rounded-full border',
                     active === href && !hovered
-                      ? 'border-white/15 bg-white/[0.12]'
-                      : 'border-white/10 bg-white/[0.07]',
+                      ? 'border-ink/15 bg-ink/[0.08]'
+                      : 'border-ink/10 bg-ink/[0.05]',
                   )}
                   transition={{ type: 'spring', stiffness: 400, damping: 34 }}
                 />
@@ -71,11 +73,11 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] pl-3 pr-2 text-[13px] text-muted transition-colors hover:border-white/25 hover:text-foreground"
+            className="flex h-10 cursor-pointer items-center gap-2 rounded-full border border-ink/10 bg-ink/[0.05] pl-3 pr-2 text-[13px] text-muted transition-colors hover:border-ink/25 hover:text-foreground"
           >
             <Search size={16} aria-hidden="true" />
             <span className="hidden sm:inline">Search</span>
-            <kbd className="hidden rounded-md border border-white/15 px-1.5 text-[11px] md:inline">
+            <kbd className="hidden rounded-md border border-ink/15 px-1.5 text-[11px] md:inline">
               ⌘K
             </kbd>
           </button>

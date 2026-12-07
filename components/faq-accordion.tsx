@@ -15,7 +15,7 @@ export function FaqAccordion({ items, id }: { items: Faq[]; id: string }) {
             key={item.q}
             className={cn(
               'glass overflow-hidden rounded-2xl transition-colors',
-              isOpen && 'border-white/20 bg-white/[0.07]',
+              isOpen && 'border-accent/30 bg-surface',
             )}
           >
             <h3>
@@ -32,7 +32,7 @@ export function FaqAccordion({ items, id }: { items: Faq[]; id: string }) {
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                   className={cn(
-                    'grid size-8 shrink-0 place-items-center rounded-full border border-white/10',
+                    'grid size-8 shrink-0 place-items-center rounded-full border border-ink/10',
                     isOpen && 'border-accent/50 bg-accent/20 text-accent-soft',
                   )}
                 >

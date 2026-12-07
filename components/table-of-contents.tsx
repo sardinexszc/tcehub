@@ -44,7 +44,7 @@ export function TableOfContents({
               {active === s.id && (
                 <motion.span
                   layoutId="toc-pill"
-                  className="absolute inset-0 -z-10 rounded-xl border-l-2 border-accent bg-white/[0.07]"
+                  className="absolute inset-0 -z-10 rounded-xl border-l-2 border-accent bg-ink/[0.07]"
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                 />
               )}

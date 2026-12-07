@@ -56,7 +56,7 @@ export function HomeHero({
       ref={ref}
       onPointerMove={onMove}
       aria-labelledby="hero-title"
-      className="relative -mt-24 flex min-h-[100svh] items-end overflow-hidden pb-16 pt-32 md:items-center md:pb-24"
+      className="theme-dark relative -mt-24 flex min-h-[100svh] items-end overflow-hidden pb-16 pt-32 md:items-center md:pb-24"
     >
       <motion.div
         aria-hidden="true"

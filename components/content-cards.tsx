@@ -125,7 +125,7 @@ export function EventRow({ event }: { event: Event }) {
       href={`/events/${event.slug}`}
       className="glass glass-hover group grid grid-cols-[64px_1fr_auto] items-center gap-4 rounded-2xl p-3 pr-5 sm:grid-cols-[72px_1.4fr_1fr_auto] sm:gap-6"
     >
-      <span className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] py-2.5 leading-none transition-colors group-hover:border-accent/50 group-hover:bg-accent/15">
+      <span className="flex flex-col items-center justify-center rounded-xl border border-ink/10 bg-ink/[0.06] py-2.5 leading-none transition-colors group-hover:border-accent/50 group-hover:bg-accent/15">
         <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent-soft">
           {month(event.date)}
         </span>
@@ -154,7 +154,7 @@ export function EventRow({ event }: { event: Event }) {
       </span>
       <span
         aria-hidden="true"
-        className="grid size-9 place-items-center rounded-full border border-white/10 transition-all duration-300 group-hover:rotate-45 group-hover:border-accent group-hover:bg-accent"
+        className="grid size-9 place-items-center rounded-full border border-ink/10 transition-all duration-300 group-hover:rotate-45 group-hover:border-accent group-hover:bg-accent"
       >
         <ArrowUpRight size={16} />
       </span>
@@ -218,9 +218,9 @@ export function GuideRow({ guide }: { guide: Guide }) {
   return (
     <Link
       href={`/guides/${guide.slug}`}
-      className="group flex items-center gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-white/[0.06]"
+      className="group flex items-center gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-ink/[0.06]"
     >
-      <span className="grid h-10 w-14 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.05] text-sm font-bold">
+      <span className="grid h-10 w-14 shrink-0 place-items-center rounded-lg border border-ink/10 bg-ink/[0.05] text-sm font-bold">
         {guide.generation}
       </span>
       <span className="min-w-0 flex-1">

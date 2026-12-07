@@ -137,7 +137,7 @@ export function AdminDataTable({
             {table.getRowModel().rows.map((r) => (
               <tr
                 key={r.id}
-                className="border-b transition-colors last:border-0 hover:bg-white/[0.04]"
+                className="border-b transition-colors last:border-0 hover:bg-ink/[0.04]"
               >
                 {r.getVisibleCells().map((c) => (
                   <td key={c.id} className="p-4">

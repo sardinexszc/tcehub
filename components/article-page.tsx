@@ -42,7 +42,7 @@ export function ArticlePage({
           { label: title },
         ]}
       />
-      <Reveal className="relative overflow-hidden rounded-3xl border border-white/10">
+      <Reveal className="theme-dark relative overflow-hidden rounded-3xl border border-ink/10 bg-background">
         <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
           <CoverArt
             src={cover}

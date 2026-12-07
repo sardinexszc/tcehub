@@ -10,7 +10,7 @@ export function SelectTrigger({
 }: React.ComponentProps<typeof Primitive.Trigger>) {
   return (
     <Primitive.Trigger
-      className="flex h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.05] px-4 text-sm backdrop-blur-md transition-colors hover:border-white/20 data-[state=open]:border-accent-soft/60"
+      className="flex h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-ink/15 bg-surface/80 px-4 text-sm backdrop-blur-md transition-colors hover:border-ink/20 data-[state=open]:border-accent-soft/60"
       {...props}
     >
       {children}
@@ -41,7 +41,7 @@ export function SelectItem({
 }: React.ComponentProps<typeof Primitive.Item>) {
   return (
     <Primitive.Item
-      className="relative cursor-pointer rounded-lg px-8 py-2 text-sm outline-none data-[highlighted]:bg-white/10 data-[state=checked]:font-semibold"
+      className="relative cursor-pointer rounded-lg px-8 py-2 text-sm outline-none data-[highlighted]:bg-ink/[0.06] data-[state=checked]:font-semibold"
       {...props}
     >
       <Primitive.ItemText>{children}</Primitive.ItemText>

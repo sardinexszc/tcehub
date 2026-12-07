@@ -85,7 +85,7 @@ export function FilterBar({
       <div
         role="group"
         aria-label="Service"
-        className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3"
+        className="mt-3 flex flex-wrap items-center gap-2 border-t border-ink/10 pt-3"
       >
         {['all', ...categories].map((c) => (
           <button

@@ -72,7 +72,7 @@ export default async function ShopDetail({
         {shop.images.length > 0 ? (
           <ImageGallery title={shop.name} images={shop.images} />
         ) : (
-          <div className="relative aspect-[16/7] overflow-hidden rounded-3xl border border-white/10 md:aspect-[21/5]">
+          <div className="relative aspect-[16/7] overflow-hidden rounded-3xl border border-ink/10 md:aspect-[21/5]">
             <CoverArt
               alt={`${shop.name}, ${shop.city}`}
               label={initials(shop.name)}
@@ -80,7 +80,7 @@ export default async function ShopDetail({
               sizes="100vw"
               zoom={false}
             />
-            <p className="glass-chip absolute bottom-4 left-4 rounded-full px-3 py-1.5 text-xs text-foreground/80">
+            <p className="glass absolute bottom-4 left-4 rounded-full px-3 py-1.5 text-xs text-muted">
               Photos are added once the shop confirms its listing.
             </p>
           </div>

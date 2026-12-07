@@ -38,7 +38,7 @@ export function VideoFeature() {
   };
   return (
     <div className="glass grid items-center gap-8 overflow-hidden rounded-3xl p-4 md:grid-cols-[minmax(0,340px)_1fr] md:gap-12 md:p-6">
-      <Reveal className="relative mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-2xl border border-white/10">
+      <Reveal className="relative mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-2xl border border-ink/10">
         <video
           ref={ref}
           src={wheelPanVideo.src}

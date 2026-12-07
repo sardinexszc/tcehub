@@ -184,16 +184,14 @@ export default function Home() {
           </Reveal>
           <Reveal
             delay={0.1}
-            className="flex flex-col gap-8 rounded-3xl bg-[hsl(40_20%_95%)] p-8 text-[hsl(230_20%_10%)] shadow-[0_30px_80px_-30px_hsl(352_80%_50%/0.45)] md:p-10"
+            className="theme-dark glow-border flex flex-col gap-8 rounded-3xl bg-background p-8 shadow-[0_30px_80px_-30px_hsl(352_80%_50%/0.45)] md:p-10"
           >
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[hsl(352_75%_42%)]">
-                Help the directory grow
-              </p>
-              <h2 className="display mt-4 text-4xl md:text-5xl">
+              <p className="eyebrow">Help the directory grow</p>
+              <h2 className="display text-gradient mt-4 text-4xl md:text-5xl">
                 Know a shop that does good work on Camrys?
               </h2>
-              <p className="mt-4 max-w-md leading-7 text-[hsl(230_10%_35%)]">
+              <p className="mt-4 max-w-md leading-7 text-muted">
                 Send us the name, city, and what they did for your car. We check
                 every submission before it goes into the directory.
               </p>
@@ -206,9 +204,9 @@ export default function Home() {
               ].map(([n, t]) => (
                 <li
                   key={n}
-                  className="flex items-center gap-3 rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm font-semibold"
+                  className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-ink/[0.05] px-4 py-3 text-sm font-semibold"
                 >
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[hsl(230_20%_10%)] text-xs text-white">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-xs text-white">
                     {n}
                   </span>
                   {t}
@@ -221,7 +219,7 @@ export default function Home() {
               </Button>
               <Link
                 href="/faq"
-                className="inline-flex h-12 items-center rounded-full border border-black/15 px-6 text-sm font-semibold transition-colors hover:bg-black/5"
+                className="inline-flex h-12 items-center rounded-full border border-ink/15 px-6 text-sm font-semibold transition-colors hover:bg-ink/10"
               >
                 How listings work
               </Link>

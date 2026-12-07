@@ -11,6 +11,7 @@ export default {
         subtle: token('subtle'),
         muted: token('muted'),
         border: token('border'),
+        ink: token('ink'),
         accent: {
           DEFAULT: token('accent'),
           strong: token('accent-strong'),

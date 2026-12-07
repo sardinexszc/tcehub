@@ -8,20 +8,42 @@
 }
 @layer base {
   :root {
-    /* Night drive: deep blue-black, frosted glass, one signal red. */
+    /* Daylight: warm paper white, frosted glass, one signal red. */
+    --background: 40 20% 97%;
+    --foreground: 230 25% 11%;
+    --surface: 0 0% 100%;
+    --subtle: 40 14% 92%;
+    --muted: 228 8% 38%;
+    --border: 228 12% 86%;
+    /* Lines and tints: dark ink on light, white ink inside .theme-dark. */
+    --ink: 230 25% 11%;
+    --accent: 354 80% 48%;
+    --accent-strong: 354 80% 42%;
+    /* Readable red for small text on the light background. */
+    --accent-soft: 354 72% 40%;
+    --accent-foreground: 0 0% 100%;
+    --danger: 2 75% 42%;
+    --glass-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.9),
+      0 24px 60px -34px rgb(20 24 40 / 0.28);
+    color-scheme: light;
+  }
+  /* Dark islands over photos (hero, photo band, footer, article headers). */
+  .theme-dark {
     --background: 228 32% 5%;
     --foreground: 220 25% 96%;
     --surface: 228 28% 9%;
     --subtle: 228 22% 13%;
-    --muted: 222 12% 68%;
+    --muted: 222 12% 70%;
     --border: 226 18% 20%;
-    --accent: 354 80% 50%;
-    --accent-strong: 354 80% 44%;
-    /* Readable red for small text on dark backgrounds. */
+    --ink: 0 0% 100%;
     --accent-soft: 354 95% 74%;
-    --accent-foreground: 0 0% 100%;
     --danger: 2 90% 70%;
+    --glass-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.08),
+      0 24px 60px -28px rgb(0 0 0 / 0.7);
     color-scheme: dark;
+    color: hsl(var(--foreground));
   }
   * {
     @apply border-border;
@@ -56,30 +78,26 @@
   }
   /* Frosted panel. Works over the aurora backdrop and over photos. */
   .glass {
-    @apply border border-white/10 bg-white/[0.055] backdrop-blur-xl;
-    box-shadow:
-      inset 0 1px 0 0 rgb(255 255 255 / 0.08),
-      0 24px 60px -28px rgb(0 0 0 / 0.7);
+    @apply border border-ink/10 bg-surface/70 backdrop-blur-xl;
+    box-shadow: var(--glass-shadow);
   }
   .glass-strong {
-    @apply border border-white/10 bg-[hsl(228_30%_8%/0.72)] backdrop-blur-2xl;
-    box-shadow:
-      inset 0 1px 0 0 rgb(255 255 255 / 0.08),
-      0 30px 80px -30px rgb(0 0 0 / 0.8);
+    @apply border border-ink/10 bg-surface/85 backdrop-blur-2xl;
+    box-shadow: var(--glass-shadow);
   }
-  /* Small label over photos: darker so it stays legible on bright images. */
+  /* Small label over photos: always dark so it stays legible on bright images. */
   .glass-chip {
-    @apply border border-white/15 bg-background/55 text-foreground backdrop-blur-md;
+    @apply border border-white/15 bg-[hsl(228_32%_6%/0.58)] text-white backdrop-blur-md;
   }
   .glass-hover {
-    @apply transition-[background-color,border-color] duration-300 hover:border-white/20 hover:bg-white/[0.08];
+    @apply transition-[background-color,border-color] duration-300 hover:border-ink/20 hover:bg-surface;
   }
   .display {
     font-stretch: 75%;
     @apply font-bold leading-[0.95] tracking-[-0.01em];
   }
   .text-gradient {
-    @apply bg-gradient-to-br from-white via-white to-white/55 bg-clip-text text-transparent;
+    @apply bg-gradient-to-br from-foreground via-foreground to-foreground/60 bg-clip-text text-transparent;
   }
   .page-title {
     @apply display text-gradient text-5xl uppercase md:text-7xl;
@@ -103,7 +121,7 @@
     @apply inline-flex items-center gap-1.5 text-sm font-semibold text-foreground/90 transition-colors hover:text-accent-soft;
   }
   .chip {
-    @apply inline-flex h-9 cursor-pointer items-center rounded-full border border-white/10 bg-white/[0.04] px-4 text-[13px] font-medium text-foreground/80 transition-colors hover:border-white/25 hover:text-foreground aria-pressed:border-accent/60 aria-pressed:bg-accent/20 aria-pressed:text-foreground;
+    @apply inline-flex h-9 cursor-pointer items-center rounded-full border border-ink/10 bg-surface/70 px-4 text-[13px] font-medium text-foreground/80 transition-colors hover:border-ink/25 hover:text-foreground aria-pressed:border-accent/60 aria-pressed:bg-accent/10 aria-pressed:text-foreground;
   }
   /* Animated conic border for call-to-action panels. */
   .glow-border {
@@ -133,6 +151,6 @@
     @apply animate-border-spin;
   }
   .skeleton {
-    @apply rounded-xl bg-[linear-gradient(90deg,rgb(255_255_255/0.04),rgb(255_255_255/0.09),rgb(255_255_255/0.04))] bg-[length:200%_100%] animate-shimmer;
+    @apply rounded-xl bg-[linear-gradient(90deg,hsl(var(--ink)/0.05),hsl(var(--ink)/0.1),hsl(var(--ink)/0.05))] bg-[length:200%_100%] animate-shimmer;
   }
 }
