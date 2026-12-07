@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { HomeHero } from '@/components/home/hero';
 import { GenerationExplorer } from '@/components/home/generation-explorer';
 import { GalleryStrip } from '@/components/home/gallery-strip';
+import { VideoFeature } from '@/components/home/video-feature';
 import { ShopCard } from '@/components/shop-card';
 import { SectionHeading } from '@/components/section-heading';
 import {
@@ -136,6 +137,12 @@ export default function Home() {
           </Stagger>
         </section>
       </div>
+      <section
+        className="container-shell section-space pt-0"
+        aria-label="Featured car"
+      >
+        <VideoFeature />
+      </section>
       <section className="section-space" aria-label="Galleries">
         <div className="container-shell">
           <SectionHeading

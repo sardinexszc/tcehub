@@ -9,7 +9,9 @@ import { GuideCard, JournalCard } from '@/components/content-cards';
 import { InfoPanel } from '@/components/info-panel';
 import { Button } from '@/components/ui/button';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal';
+import Image from 'next/image';
 import { findGeneration, generationInfo } from '@/lib/generations';
+import { stxncedArt } from '@/lib/photos';
 import { shops, guides, journals } from '@/lib/mock-data';
 export function generateStaticParams() {
   return generationInfo.map((g) => ({ code: g.slug }));
@@ -106,6 +108,36 @@ export default async function GenerationPage({
           </InfoPanel>
         </Reveal>
       </div>
+      {g.code === 'XV40' && (
+        <Reveal
+          as="figure"
+          className="glass mt-8 grid items-center gap-6 overflow-hidden rounded-3xl p-4 md:grid-cols-[1.1fr_1fr] md:gap-10 md:p-6"
+        >
+          <div className="overflow-hidden rounded-2xl border border-white/10">
+            <Image
+              src={stxncedArt.src}
+              alt={stxncedArt.alt}
+              width={stxncedArt.width}
+              height={stxncedArt.height}
+              sizes="(max-width: 768px) 100vw, 55vw"
+              className="h-auto w-full"
+            />
+          </div>
+          <figcaption className="px-2 pb-2 md:px-0">
+            <p className="eyebrow">Member’s car, illustrated</p>
+            <p className="display text-gradient mt-3 text-4xl md:text-5xl">
+              The 3.5Q, drawn by hand
+            </p>
+            <p className="mt-4 max-w-md leading-7 text-foreground/80">
+              A commissioned illustration of a member’s XV40, the same car you
+              see across the galleries.
+            </p>
+            <p className="mt-4 text-sm text-muted">
+              Art by {stxncedArt.credit}. Used with the owner’s permission.
+            </p>
+          </figcaption>
+        </Reveal>
+      )}
       {genShops.length > 0 && (
         <section className="section-space">
           <SectionHeading

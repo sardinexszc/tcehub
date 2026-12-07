@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { SEO } from '@/components/seo';
+import { photo } from '@/lib/photos';
 import { PageHeader } from '@/components/page-header';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal';
 export const metadata = SEO(
@@ -58,8 +59,8 @@ export default function About() {
           className="glass relative aspect-[4/3] overflow-hidden rounded-3xl"
         >
           <Image
-            src="/images/scene-dusk.svg"
-            alt="Illustration of a Camry on an open road at dusk"
+            src={photo.sunset.src}
+            alt={photo.sunset.alt}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover"

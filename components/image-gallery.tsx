@@ -1,4 +1,5 @@
 'use client';
+import { altFor, ratioFor } from '@/lib/photos';
 import { useState } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
@@ -30,11 +31,14 @@ export function ImageGallery({
             key={`${src}-${i}`}
             aria-label={`Open ${title} image ${i + 1}`}
             onClick={() => setIndex(i)}
-            className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] ${masonry ? `mb-4 ${i % 2 ? 'aspect-[4/5]' : 'aspect-[4/3]'}` : i === 0 ? 'aspect-[4/3] md:aspect-auto' : 'aspect-[4/3]'}`}
+            style={
+              masonry ? { aspectRatio: ratioFor(src) ?? '4 / 3' } : undefined
+            }
+            className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] ${masonry ? 'mb-4 break-inside-avoid' : i === 0 ? 'aspect-[4/3] md:aspect-auto' : 'aspect-[4/3]'}`}
           >
             <Image
               src={src}
-              alt={`${title}, illustrative image ${i + 1}`}
+              alt={altFor(src, `${title}, photo ${i + 1}`)}
               fill
               sizes={
                 i === 0 && !masonry
@@ -52,7 +56,7 @@ export function ImageGallery({
         index={index}
         slides={images.map((src, i) => ({
           src,
-          alt: `${title} image ${i + 1}`,
+          alt: altFor(src, `${title}, photo ${i + 1}`),
         }))}
       />
     </>

@@ -14,6 +14,7 @@ import { ArrowRight, CalendarDays, ChevronDown, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CountUp } from '@/components/motion/count-up';
 import type { Event } from '@/lib/mock-data';
+import { photo } from '@/lib/photos';
 const ease = [0.22, 1, 0.36, 1] as const;
 const headline = ['The', 'Camry', 'owners’', 'hub'];
 export function HomeHero({
@@ -64,12 +65,12 @@ export function HomeHero({
       >
         <motion.div style={{ x: bgX, y: bgYp }} className="absolute -inset-8">
           <Image
-            src="/images/scene-night.svg"
+            src={photo.sunsetPink.src}
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[center_65%] opacity-80"
+            className="object-cover object-[70%_60%]"
           />
         </motion.div>
       </motion.div>

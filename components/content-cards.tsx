@@ -1,3 +1,4 @@
+import { altFor } from '@/lib/photos';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Images, MapPin } from 'lucide-react';
@@ -67,7 +68,7 @@ export function JournalCard({
       >
         <Cover
           src={journal.coverImage}
-          alt={`${journal.title}, illustrative placeholder`}
+          alt={altFor(journal.coverImage, journal.title)}
           ratio={
             lead ? 'aspect-[16/10] md:aspect-auto md:min-h-[360px]' : undefined
           }
@@ -163,7 +164,7 @@ export function GalleryCard({ gallery }: { gallery: Gallery }) {
       <Link href={`/galleries/${gallery.slug}`} className="block">
         <Cover
           src={gallery.coverImage}
-          alt={`${gallery.title}, illustrative placeholder`}
+          alt={altFor(gallery.coverImage, gallery.title)}
           ratio="aspect-[4/3]"
         >
           <span className="glass-chip absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium">
@@ -189,7 +190,7 @@ export function GuideCard({ guide }: { guide: Guide }) {
       <Link href={`/guides/${guide.slug}`} className="flex h-full flex-col">
         <Cover
           src={guide.coverImage}
-          alt={`${guide.title}, illustrative placeholder`}
+          alt={altFor(guide.coverImage, guide.title)}
         />
         <div className="flex flex-1 flex-col p-5">
           <p className="eyebrow">

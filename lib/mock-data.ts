@@ -1,3 +1,4 @@
+import { photo } from '@/lib/photos';
 export type Category =
   | 'parts'
   | 'repair'
@@ -96,16 +97,46 @@ export const categories: Category[] = [
 export const demoToday = '2026-10-13T00:00:00+08:00';
 // All names, ratings, venues, dates, and contact details below are fictional demo data.
 // TODO: replace with Supabase query behind a server-only content repository.
-const photos = [
-  '/images/scene-studio.svg',
-  '/images/scene-dusk.svg',
-  '/images/scene-garage.svg',
-  '/images/scene-coast.svg',
-  '/images/scene-night.svg',
-  '/images/scene-highland.svg',
-];
-// Each content type starts at a different scene so neighbouring rows never repeat.
-const photo = (i: number, offset = 0) => photos[(i + offset) % photos.length];
+const P = (...keys: (keyof typeof photo)[]) => keys.map((k) => photo[k].src);
+// Each content type gets its own rotation so neighbouring cards never repeat.
+const shopPhotos = P(
+  'garageLift',
+  'engine',
+  'wheelDark',
+  'taillight',
+  'frontQuarter',
+  'rainSide',
+  'rear',
+  'palmsRear',
+);
+const journalPhotos = P(
+  'sunset',
+  'rear',
+  'rainLot',
+  'sunsetPink',
+  'palmsSide',
+  'rainSide',
+);
+const eventPhotos = P(
+  'nightMeet',
+  'nightForecourt',
+  'sunsetPink',
+  'sunset',
+  'rainLot',
+  'palmsWide',
+  'nightCity',
+  'serviceBay',
+);
+const guidePhotos = P(
+  'frontQuarter',
+  'engine',
+  'palmsSide',
+  'rainSide',
+  'wheelDark',
+  'garageLift',
+);
+const pick = (list: string[], i: number, offset = 0) =>
+  list[(i + offset) % list.length];
 const shopNames = [
   'Apex Toyota Specialists',
   'Southline Auto Works',
@@ -162,7 +193,7 @@ export const shops: Shop[] = shopNames.map((name, i) => ({
   phone: '+63 000 000 0000',
   email: 'demo@example.com',
   hours: 'Monday–Saturday, 8:00 AM–5:00 PM',
-  images: [photo(i), photo(i, 1), photo(i, 2)],
+  images: [pick(shopPhotos, i), pick(shopPhotos, i, 1), pick(shopPhotos, i, 2)],
   rating: 4.5 + (i % 5) / 10,
   featured: i < 3,
 }));
@@ -195,7 +226,7 @@ export const journals: Journal[] = journalTitles.map((title, i) => ({
   slug: `build-story-${i + 1}`,
   title,
   excerpt: journalExcerpts[i],
-  coverImage: photo(i, 2),
+  coverImage: pick(journalPhotos, i),
   author: ['Marco Reyes', 'TCEHub Editorial', 'Bea Santos'][i % 3],
   date: `2026-09-${String(26 - i * 3).padStart(2, '0')}T09:00:00+08:00`,
   tags: journalTags[i],
@@ -247,29 +278,41 @@ export const events: Event[] = eventTitles.map((title, i) => ({
     'Demo Park, Alabang',
     'Sample Lakeside, Laguna',
   ][i % 3],
-  coverImage: photo(i, 4),
+  coverImage: pick(eventPhotos, i),
   type: (['meet', 'show', 'cruise', 'track'] as const)[i % 4],
 }));
-export const galleries: Gallery[] = [
-  'Morning light, good company',
-  'After dark in the city',
-  'Camrys by the coast',
-  'The details collection',
-  'Sunday at the garage',
-  'From every generation',
-].map((title, i) => {
-  // Scene index per album, chosen to match each title (dusk, night, coast, studio, garage, highland).
-  const cover = [1, 4, 3, 0, 2, 5][i];
-  return {
-    id: `gallery-${i}`,
-    slug: `album-${i + 1}`,
-    title,
-    coverImage: photos[cover],
-    images: [...photos.slice(cover), ...photos.slice(0, cover)],
-    date: `2026-09-${String(24 - i * 2).padStart(2, '0')}T09:00:00+08:00`,
-    tags: ['Community', generations[i]],
-  };
-});
+const albums: [string, string[]][] = [
+  [
+    'Morning light, good company',
+    P('sunset', 'sunsetPink', 'palmsSide', 'palmsWide', 'palmsRear'),
+  ],
+  [
+    'After dark in the city',
+    P('nightMeet', 'nightCity', 'nightForecourt', 'nightHalo'),
+  ],
+  ['Caught in the rain', P('rainLot', 'rainSide', 'wheelDark', 'nightHalo')],
+  [
+    'The details collection',
+    P('taillight', 'wheelDark', 'engine', 'frontQuarter', 'rear'),
+  ],
+  [
+    'Sunday at the garage',
+    P('garageLift', 'serviceBay', 'engine', 'wheelDark'),
+  ],
+  [
+    'One XV40, every angle',
+    P('rear', 'palmsSide', 'frontQuarter', 'palmsRear', 'sunset', 'rainSide'),
+  ],
+];
+export const galleries: Gallery[] = albums.map(([title, images], i) => ({
+  id: `gallery-${i}`,
+  slug: `album-${i + 1}`,
+  title,
+  coverImage: images[0],
+  images,
+  date: `2026-09-${String(24 - i * 2).padStart(2, '0')}T09:00:00+08:00`,
+  tags: ['Community', 'XV40'],
+}));
 const guideTitles = [
   'Buying your first XV50',
   'A smarter pre-purchase inspection',
@@ -290,7 +333,7 @@ export const guides: Guide[] = guideTitles.map((title, i) => ({
     'Sizes, load ratings, and why the cheapest set often costs more over two years.',
     'How to keep receipts and service notes so the next owner, and your mechanic, can trust them.',
   ][i],
-  coverImage: photo(i, 3),
+  coverImage: pick(guidePhotos, i),
   generation: ['XV50', 'XV30', 'XV70', 'XV40', 'XV80', 'XV20'][i],
   category: i % 2 ? 'Maintenance' : 'Buying advice',
   content: `## Before you begin

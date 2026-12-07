@@ -1,3 +1,4 @@
+import { altFor } from '@/lib/photos';
 import Image from 'next/image';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { ArticleContent, articleSections } from '@/components/article-content';
@@ -45,7 +46,7 @@ export function ArticlePage({
         <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
           <Image
             src={cover}
-            alt={`${title}, illustrative placeholder`}
+            alt={altFor(cover, title)}
             fill
             priority
             sizes="100vw"
@@ -82,10 +83,7 @@ export function ArticlePage({
           <div className="mt-10">
             <ArticleContent content={content} />
           </div>
-          <p className="mt-10 text-xs text-muted">
-            Illustrations are placeholders. Replace with the owner’s
-            photography.
-          </p>
+          <p className="mt-10 text-xs text-muted">Photos by TCEHub members.</p>
         </Reveal>
       </div>
       {children}

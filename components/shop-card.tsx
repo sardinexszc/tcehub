@@ -1,3 +1,4 @@
+import { altFor } from '@/lib/photos';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin, Star } from 'lucide-react';
@@ -10,7 +11,7 @@ export function ShopCard({ shop }: { shop: Shop }) {
         <div className="relative aspect-[4/3] overflow-hidden">
           <Image
             src={shop.images[0]}
-            alt={`${shop.name}, illustrative placeholder`}
+            alt={altFor(shop.images[0], shop.name)}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

@@ -6,7 +6,7 @@ export function SEO(
   title: string,
   description: string,
   path: string,
-  image = '/images/scene-studio.svg',
+  image = '/images/photos/sunset-front.jpg',
 ): Metadata {
   return {
     title,

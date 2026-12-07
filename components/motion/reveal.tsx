@@ -13,7 +13,7 @@ export function Reveal({
   delay?: number;
   y?: number;
   className?: string;
-  as?: 'div' | 'section' | 'li' | 'header';
+  as?: 'div' | 'section' | 'li' | 'header' | 'figure';
 }) {
   const Comp = motion[as];
   return (

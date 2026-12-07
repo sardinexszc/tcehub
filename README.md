@@ -36,7 +36,7 @@ Open http://localhost:3000. No environment values are needed for local browsing.
 - `lib/generations.ts`: per-generation reference (years, engines, owner notes)
 - `lib/search.ts`: client-side search index used by the palette and `/search`
 - `lib/mock-data.ts`: typed content arrays (8 shops, 6 journals, 8 events, 6 galleries, 6 guides)
-- `public/images`: six original colour SVG scenes (`scene-*.svg`); replace with licensed community photography
+- `public/images/photos`: members' photos of a silver Camry XV40 (resized, metadata stripped) and a short muted video clip; alt text lives in `lib/photos.ts`
 - `app/sitemap.ts`, `app/robots.ts`: public discovery; admin excluded
 
 `SEO()` wraps Next.js server metadata; it is not a head-tag client component. Detail routes pre-render their mock slugs and call `notFound()` for unknown records. Images use `next/image`. Type is Archivo (variable width axis: condensed for headlines, normal for body) via `next/font`. The theme is dark glassmorphism: a deep navy base, translucent blurred panels (`.glass`, `.glass-strong`, `.glass-chip`), and one signal red. Design tokens live in `app/globals.css` and `tailwind.config.ts`. All animation goes through `MotionConfig reducedMotion="user"` and a CSS reduced-motion block, so it stops for visitors who ask their OS for less motion.

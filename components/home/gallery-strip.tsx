@@ -1,4 +1,5 @@
 'use client';
+import { altFor } from '@/lib/photos';
 import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -43,7 +44,7 @@ export function GalleryStrip({ galleries }: { galleries: Gallery[] }) {
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
                   src={g.coverImage}
-                  alt={`${g.title}, illustrative placeholder`}
+                  alt={altFor(g.coverImage, g.title)}
                   fill
                   draggable={false}
                   sizes="380px"

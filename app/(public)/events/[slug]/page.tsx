@@ -1,3 +1,4 @@
+import { altFor } from '@/lib/photos';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { CalendarPlus } from 'lucide-react';
@@ -47,7 +48,7 @@ export default async function Page({
         <div className="relative aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9]">
           <Image
             src={e.coverImage}
-            alt={`${e.title}, illustrative placeholder`}
+            alt={altFor(e.coverImage, e.title)}
             fill
             priority
             sizes="100vw"
