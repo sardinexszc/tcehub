@@ -55,6 +55,7 @@
 - `components/contact-form.tsx`
 - `components/content-cards.tsx`
 - `components/content-lists.tsx`
+- `components/cover-art.tsx`
 - `components/empty-state.tsx`
 - `components/faq-accordion.tsx`
 - `components/filter-bar.tsx`
@@ -62,6 +63,7 @@
 - `components/home/gallery-strip.tsx`
 - `components/home/generation-explorer.tsx`
 - `components/home/hero.tsx`
+- `components/home/photo-band.tsx`
 - `components/home/video-feature.tsx`
 - `components/image-gallery.tsx`
 - `components/info-panel.tsx`

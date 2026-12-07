@@ -7,6 +7,7 @@ import { shops } from '@/lib/mock-data';
 import { SEO } from '@/components/seo';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { ImageGallery } from '@/components/image-gallery';
+import { CoverArt, initials } from '@/components/cover-art';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MapPlaceholder } from '@/components/map-placeholder';
@@ -62,11 +63,26 @@ export default async function ShopDetail({
           <span className="font-semibold tabular-nums">
             {shop.rating?.toFixed(1)}
           </span>
-          <span className="text-muted">demo rating</span>
+          <span className="text-muted">owner rating</span>
         </p>
       </Reveal>
       <Reveal delay={0.1}>
-        <ImageGallery title={shop.name} images={shop.images} />
+        {shop.images.length > 0 ? (
+          <ImageGallery title={shop.name} images={shop.images} />
+        ) : (
+          <div className="relative aspect-[16/7] overflow-hidden rounded-3xl border border-white/10 md:aspect-[21/5]">
+            <CoverArt
+              alt={`${shop.name}, ${shop.city}`}
+              label={initials(shop.name)}
+              sub={`${shop.city} · ${shop.region}`}
+              sizes="100vw"
+              zoom={false}
+            />
+            <p className="glass-chip absolute bottom-4 left-4 rounded-full px-3 py-1.5 text-xs text-foreground/80">
+              Photos are added once the shop confirms its listing.
+            </p>
+          </div>
+        )}
       </Reveal>
       <div className="grid gap-8 py-12 lg:grid-cols-[1fr_360px]">
         <div className="space-y-8">
@@ -99,16 +115,27 @@ export default async function ShopDetail({
           <InfoPanel
             title="Plan your visit"
             rows={[
-              ['Address', shop.address],
-              ['Region', shop.region],
+              ['Area', shop.address],
               ['Hours', shop.hours],
-              ['Phone', `${shop.phone} (demo)`],
-              ['Email', `${shop.email} (demo)`],
+              ...(shop.phone
+                ? [['Phone', shop.phone] as [string, string]]
+                : []),
+              ...(shop.email
+                ? [['Email', shop.email] as [string, string]]
+                : []),
             ]}
           >
-            <Button disabled>Call shop (demo)</Button>
-            <Button variant="outline" disabled>
-              Email shop (demo)
+            {shop.phone ? (
+              <Button asChild>
+                <a href={`tel:${shop.phone.replaceAll(' ', '')}`}>Call shop</a>
+              </Button>
+            ) : (
+              <p className="text-sm leading-6 text-muted">
+                Contact details are added once the shop confirms its listing.
+              </p>
+            )}
+            <Button asChild variant="outline">
+              <Link href="/contact">Suggest an edit</Link>
             </Button>
             {shop.website && (
               <Button asChild variant="outline">

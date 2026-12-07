@@ -1,5 +1,5 @@
 import { altFor } from '@/lib/photos';
-import Image from 'next/image';
+import { CoverArt } from '@/components/cover-art';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { ArticleContent, articleSections } from '@/components/article-content';
 import { ReadingProgress } from '@/components/reading-progress';
@@ -18,7 +18,7 @@ export function ArticlePage({
   children,
 }: {
   title: string;
-  cover: string;
+  cover?: string;
   excerpt?: string;
   byline: string;
   date?: string;
@@ -44,13 +44,13 @@ export function ArticlePage({
       />
       <Reveal className="relative overflow-hidden rounded-3xl border border-white/10">
         <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
-          <Image
+          <CoverArt
             src={cover}
-            alt={altFor(cover, title)}
-            fill
-            priority
+            alt={cover ? altFor(cover, title) : title}
+            label={tags[0] ?? ''}
             sizes="100vw"
-            className="object-cover"
+            priority
+            zoom={false}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         </div>
@@ -83,7 +83,11 @@ export function ArticlePage({
           <div className="mt-10">
             <ArticleContent content={content} />
           </div>
-          <p className="mt-10 text-xs text-muted">Photos by TCEHub members.</p>
+          {cover && (
+            <p className="mt-10 text-xs text-muted">
+              Photos by TCEHub members.
+            </p>
+          )}
         </Reveal>
       </div>
       {children}

@@ -1,6 +1,7 @@
 import { altFor } from '@/lib/photos';
 import Link from 'next/link';
-import Image from 'next/image';
+import { CoverArt } from '@/components/cover-art';
+import { generationYears } from '@/lib/mock-data';
 import { ArrowRight, ArrowUpRight, Images, MapPin } from 'lucide-react';
 import type { Journal, Event, Gallery, Guide } from '@/lib/mock-data';
 import { formatDate } from '@/lib/utils';
@@ -27,26 +28,26 @@ export const time = (date: string) =>
 function Cover({
   src,
   alt,
+  label,
+  sub,
   ratio = 'aspect-[16/10]',
   sizes = '(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw',
   children,
 }: {
-  src: string;
+  src?: string;
   alt: string;
+  label: string;
+  sub?: string;
   ratio?: string;
   sizes?: string;
   children?: React.ReactNode;
 }) {
   return (
     <div className={`relative overflow-hidden ${ratio}`}>
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+      <CoverArt src={src} alt={alt} label={label} sub={sub} sizes={sizes} />
+      {src && (
+        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+      )}
       {children}
     </div>
   );
@@ -68,7 +69,9 @@ export function JournalCard({
       >
         <Cover
           src={journal.coverImage}
-          alt={altFor(journal.coverImage, journal.title)}
+          alt={altFor(journal.coverImage ?? '', journal.title)}
+          label={journal.tags[0]}
+          sub={generationYears[journal.tags[0]]}
           ratio={
             lead ? 'aspect-[16/10] md:aspect-auto md:min-h-[360px]' : undefined
           }
@@ -165,6 +168,7 @@ export function GalleryCard({ gallery }: { gallery: Gallery }) {
         <Cover
           src={gallery.coverImage}
           alt={altFor(gallery.coverImage, gallery.title)}
+          label={gallery.tags.at(-1) ?? ''}
           ratio="aspect-[4/3]"
         >
           <span className="glass-chip absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium">
@@ -190,7 +194,9 @@ export function GuideCard({ guide }: { guide: Guide }) {
       <Link href={`/guides/${guide.slug}`} className="flex h-full flex-col">
         <Cover
           src={guide.coverImage}
-          alt={altFor(guide.coverImage, guide.title)}
+          alt={altFor(guide.coverImage ?? '', guide.title)}
+          label={guide.generation}
+          sub={generationYears[guide.generation]}
         />
         <div className="flex flex-1 flex-col p-5">
           <p className="eyebrow">

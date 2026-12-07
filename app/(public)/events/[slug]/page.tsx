@@ -80,7 +80,7 @@ export default async function Page({
           </Reveal>
           <Reveal>
             <MapPlaceholder
-              label="Venue map coming soon"
+              label="Exact meeting point posted the week before"
               address={e.location}
             />
           </Reveal>
@@ -98,7 +98,7 @@ export default async function Page({
                   {e.type}
                 </span>,
               ],
-              ['Cost', 'Free (demo)'],
+              ['Cost', 'Free'],
             ]}
           >
             <Button asChild>
@@ -109,7 +109,7 @@ export default async function Page({
             </Button>
             <p className="text-xs text-muted">
               Downloads an .ics file for Google Calendar, Apple Calendar, or
-              Outlook. Fictional event.
+              Outlook.
             </p>
           </InfoPanel>
         </Reveal>

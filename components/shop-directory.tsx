@@ -63,7 +63,6 @@ export function ShopDirectory({
         <p role="status" className="text-sm">
           <span className="font-semibold">{filtered.length}</span>{' '}
           {filtered.length === 1 ? 'shop' : 'shops'}
-          <span className="text-muted"> · demo listings</span>
         </p>
         <Button
           variant="ghost"

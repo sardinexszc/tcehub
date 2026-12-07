@@ -1,5 +1,5 @@
 import { altFor } from '@/lib/photos';
-import Image from 'next/image';
+import { CoverArt, initials } from '@/components/cover-art';
 import Link from 'next/link';
 import { MapPin, Star } from 'lucide-react';
 import type { Shop } from '@/lib/mock-data';
@@ -9,14 +9,19 @@ export function ShopCard({ shop }: { shop: Shop }) {
     <TiltCard>
       <Link href={`/shops/${shop.slug}`} className="flex h-full flex-col">
         <div className="relative aspect-[4/3] overflow-hidden">
-          <Image
+          <CoverArt
             src={shop.images[0]}
-            alt={altFor(shop.images[0], shop.name)}
-            fill
+            alt={
+              shop.images[0]
+                ? altFor(shop.images[0], shop.name)
+                : `${shop.name}, ${shop.city}`
+            }
+            label={initials(shop.name)}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+          {shop.images[0] && (
+            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+          )}
           {shop.featured && (
             <span className="glass-chip absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em]">
               Featured
@@ -30,7 +35,7 @@ export function ShopCard({ shop }: { shop: Shop }) {
                 className="fill-amber-300 text-amber-300"
               />
               {shop.rating.toFixed(1)}
-              <span className="sr-only">demo rating</span>
+              <span className="sr-only">out of 5</span>
             </span>
           )}
         </div>
