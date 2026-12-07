@@ -54,17 +54,19 @@ export default async function ShopDetail({
           <p className="eyebrow">{shop.category.join(' · ')}</p>
           <h1 className="page-title mt-3">{shop.name}</h1>
         </div>
-        <p className="glass flex items-center gap-1.5 rounded-full px-4 py-2 text-sm">
-          <Star
-            size={14}
-            aria-hidden="true"
-            className="fill-amber-300 text-amber-300"
-          />
-          <span className="font-semibold tabular-nums">
-            {shop.rating?.toFixed(1)}
-          </span>
-          <span className="text-muted">owner rating</span>
-        </p>
+        {shop.rating !== undefined && (
+          <p className="glass flex items-center gap-1.5 rounded-full px-4 py-2 text-sm">
+            <Star
+              size={14}
+              aria-hidden="true"
+              className="fill-amber-300 text-amber-300"
+            />
+            <span className="font-semibold tabular-nums">
+              {shop.rating.toFixed(1)}
+            </span>
+            <span className="text-muted">owner rating</span>
+          </p>
+        )}
       </Reveal>
       <Reveal delay={0.1}>
         {shop.images.length > 0 ? (

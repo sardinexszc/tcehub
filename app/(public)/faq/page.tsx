@@ -35,8 +35,8 @@ const groups: { id: string; title: string; items: Faq[] }[] = [
         ),
       },
       {
-        q: 'Are ratings verified?',
-        a: 'Not yet. The ratings in this preview are demo data. Verified owner reviews are planned before launch.',
+        q: 'Why don’t shops have ratings?',
+        a: 'We only want to show ratings that come from verified owner reviews. Until reviews open, shops are listed without a score.',
       },
     ],
   },

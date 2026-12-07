@@ -25,6 +25,7 @@ export type Shop = {
   hours: string;
   /** Photos of the shop itself. Empty until the shop sends its own. */
   images: string[];
+  /** Average of verified owner reviews. Left unset until reviews exist, which hides it. */
   rating?: number;
   featured: boolean;
 };
@@ -98,7 +99,7 @@ export const categories: Category[] = [
   'electrical',
 ];
 export const demoToday = '2026-10-13T00:00:00+08:00';
-// All names, ratings, venues, dates, and contact details below are fictional demo data.
+// All names, venues, dates, and contact details below are fictional demo data.
 // TODO: replace with Supabase query behind a server-only content repository.
 const P = (...keys: (keyof typeof photo)[]) => keys.map((k) => photo[k].src);
 // Member photos are all of one XV40, so they only go on XV40 content and on
@@ -180,7 +181,6 @@ export const shops: Shop[] = shopNames.map((name, i) => ({
   lng: 121.01 + i * 0.01,
   hours: 'Monday–Saturday, 8:00 AM–5:00 PM',
   images: [],
-  rating: 4.5 + (i % 5) / 10,
   featured: i < 3,
 }));
 const journalTitles = [
