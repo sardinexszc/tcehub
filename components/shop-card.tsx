@@ -27,7 +27,7 @@ export function ShopCard({ shop }: { shop: Shop }) {
               Featured
             </span>
           )}
-          {shop.rating && (
+          {shop.rating !== undefined && (
             <span className="glass-chip absolute right-3 top-3 flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums">
               <Star
                 size={12}
