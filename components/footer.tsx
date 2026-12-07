@@ -49,7 +49,8 @@ export function Footer() {
         <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 px-8 py-5 text-xs text-muted md:px-10">
           <span>© {new Date().getFullYear()} TCEHub</span>
           <span>
-            Preview build. Listings, events, and stories are demo content.
+            Early preview: listings, events, and stories are examples until
+            members add their own.
           </span>
         </div>
       </div>

@@ -134,8 +134,8 @@ export function EventList() {
           ))}
         </div>
         <p className="text-[13px] text-muted">
-          Dates relative to Oct 13, 2026 (demo calendar). All events are
-          fictional.
+          All times are Philippine time. Meeting points are posted the week
+          before.
         </p>
       </div>
       <div id="event-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>

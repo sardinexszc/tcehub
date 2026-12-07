@@ -19,10 +19,11 @@ export type Shop = {
   region: string;
   lat: number;
   lng: number;
-  phone: string;
+  phone?: string;
   email?: string;
   website?: string;
   hours: string;
+  /** Photos of the shop itself. Empty until the shop sends its own. */
   images: string[];
   rating?: number;
   featured: boolean;
@@ -32,7 +33,8 @@ export type Journal = {
   slug: string;
   title: string;
   excerpt: string;
-  coverImage: string;
+  /** Only set when a member photo matches the generation in the story. */
+  coverImage?: string;
   author: string;
   date: string;
   tags: string[];
@@ -62,7 +64,8 @@ export type Guide = {
   slug: string;
   title: string;
   excerpt: string;
-  coverImage: string;
+  /** Only set when a member photo matches the guide's generation. */
+  coverImage?: string;
   generation: string;
   category: string;
   content: string;
@@ -98,25 +101,8 @@ export const demoToday = '2026-10-13T00:00:00+08:00';
 // All names, ratings, venues, dates, and contact details below are fictional demo data.
 // TODO: replace with Supabase query behind a server-only content repository.
 const P = (...keys: (keyof typeof photo)[]) => keys.map((k) => photo[k].src);
-// Each content type gets its own rotation so neighbouring cards never repeat.
-const shopPhotos = P(
-  'garageLift',
-  'engine',
-  'wheelDark',
-  'taillight',
-  'frontQuarter',
-  'rainSide',
-  'rear',
-  'palmsRear',
-);
-const journalPhotos = P(
-  'sunset',
-  'rear',
-  'rainLot',
-  'sunsetPink',
-  'palmsSide',
-  'rainSide',
-);
+// Member photos are all of one XV40, so they only go on XV40 content and on
+// generation-neutral events. Everything else uses a typographic cover.
 const eventPhotos = P(
   'nightMeet',
   'nightForecourt',
@@ -126,14 +112,6 @@ const eventPhotos = P(
   'palmsWide',
   'nightCity',
   'serviceBay',
-);
-const guidePhotos = P(
-  'frontQuarter',
-  'engine',
-  'palmsSide',
-  'rainSide',
-  'wheelDark',
-  'garageLift',
 );
 const pick = (list: string[], i: number, offset = 0) =>
   list[(i + offset) % list.length];
@@ -167,6 +145,16 @@ const regions = [
   'Central Luzon',
   'Cordillera',
 ];
+const shopFocus = [
+  'scheduled maintenance and suspension work',
+  'diagnostics and genuine replacement parts',
+  'panel repair and colour-matched paint',
+  'hard-to-find OEM and surplus parts',
+  'paint correction and interior detailing',
+  'tire fitting, balancing, and alignment',
+  'wiring faults, batteries, and lighting',
+  'routine servicing and pre-purchase inspections',
+];
 const shopCategories: Category[][] = [
   ['repair', 'tuning'],
   ['repair', 'parts'],
@@ -181,19 +169,17 @@ export const shops: Shop[] = shopNames.map((name, i) => ({
   id: `shop-${i + 1}`,
   slug: name.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-'),
   name,
-  description: `${name} is a fictional independent workshop for Camry owners in ${cities[i]}. This sample listing showcases scheduled maintenance, careful inspections, and clear estimates. Ask about experience with your generation before booking.`,
+  description: `${name} is an independent workshop in ${cities[i]} that Camry owners recommend for ${shopFocus[i]}. Ask about experience with your generation before booking, and request a written estimate.`,
   category: shopCategories[i],
   generations:
     i % 2 ? ['XV40', 'XV50', 'XV70'] : ['XV20', 'XV30', 'XV50', 'XV80'],
-  address: `${20 + i * 7} Sample Avenue, ${cities[i]}`,
+  address: `${cities[i]}, ${regions[i]}`,
   city: cities[i],
   region: regions[i],
   lat: 14.55 + i * 0.03,
   lng: 121.01 + i * 0.01,
-  phone: '+63 000 000 0000',
-  email: 'demo@example.com',
   hours: 'Monday–Saturday, 8:00 AM–5:00 PM',
-  images: [pick(shopPhotos, i), pick(shopPhotos, i, 1), pick(shopPhotos, i, 2)],
+  images: [],
   rating: 4.5 + (i % 5) / 10,
   featured: i < 3,
 }));
@@ -226,7 +212,7 @@ export const journals: Journal[] = journalTitles.map((title, i) => ({
   slug: `build-story-${i + 1}`,
   title,
   excerpt: journalExcerpts[i],
-  coverImage: pick(journalPhotos, i),
+  coverImage: journalTags[i][0] === 'XV40' ? photo.sunset.src : undefined,
   author: ['Marco Reyes', 'TCEHub Editorial', 'Bea Santos'][i % 3],
   date: `2026-09-${String(26 - i * 3).padStart(2, '0')}T09:00:00+08:00`,
   tags: journalTags[i],
@@ -235,7 +221,7 @@ A dependable daily driver was the goal. Before changing the look, we documented 
 ## The build
 Fresh fluids, a careful suspension inspection, and comfortable tires came first. Cosmetic choices followed the original lines of the car. Every change had to make sense on an everyday commute.
 ## Lessons from the road
-Plan the work in stages and keep records. A realistic budget includes the unexpected. This is a fictional editorial example, not a technical service procedure.`,
+Plan the work in stages and keep records. A realistic budget includes the unexpected. This is one owner’s experience, not a technical service procedure.`,
 }));
 const eventTitles = [
   'Sunday Cars & Coffee',
@@ -261,7 +247,7 @@ export const events: Event[] = eventTitles.map((title, i) => ({
   id: `event-${i}`,
   slug: `community-event-${i + 1}`,
   title,
-  description: `${eventBlurbs[i]} Respect the venue, keep noise down, and drive responsibly. This event and venue are demo content; registration isn’t available.`,
+  description: `${eventBlurbs[i]} Respect the venue, keep noise down, and drive responsibly. The exact meeting point is posted the week before.`,
   date:
     [
       '2026-10-25',
@@ -274,9 +260,9 @@ export const events: Event[] = eventTitles.map((title, i) => ({
       '2026-08-16',
     ][i] + 'T07:00:00+08:00',
   location: [
-    'Sample Coffee Yard, Quezon City',
-    'Demo Park, Alabang',
-    'Sample Lakeside, Laguna',
+    'Quezon City, Metro Manila',
+    'Alabang, Muntinlupa',
+    'Calamba, Laguna',
   ][i % 3],
   coverImage: pick(eventPhotos, i),
   type: (['meet', 'show', 'cruise', 'track'] as const)[i % 4],
@@ -321,6 +307,7 @@ const guideTitles = [
   'Wheels and tires: start here',
   'Building a maintenance record',
 ];
+const guideGenerations = ['XV50', 'XV30', 'XV70', 'XV40', 'XV80', 'XV20'];
 export const guides: Guide[] = guideTitles.map((title, i) => ({
   id: `guide-${i}`,
   slug: `ownership-guide-${i + 1}`,
@@ -333,13 +320,13 @@ export const guides: Guide[] = guideTitles.map((title, i) => ({
     'Sizes, load ratings, and why the cheapest set often costs more over two years.',
     'How to keep receipts and service notes so the next owner, and your mechanic, can trust them.',
   ][i],
-  coverImage: pick(guidePhotos, i),
-  generation: ['XV50', 'XV30', 'XV70', 'XV40', 'XV80', 'XV20'][i],
+  coverImage: guideGenerations[i] === 'XV40' ? photo.palmsSide.src : undefined,
+  generation: guideGenerations[i],
   category: i % 2 ? 'Maintenance' : 'Buying advice',
   content: `## Before you begin
 Confirm the year, market specification, and maintenance records. Advice can differ between engines and regions. Use the owner’s manual for your specific car.
 ## What to look for
 Record tire condition, warning lights, visible leaks, and service documents. Have a qualified independent mechanic inspect the car before you commit to a purchase.
 ## Your next steps
-Build a prioritized maintenance plan with your mechanic and keep receipts. This demo guide provides general orientation; it is not a workshop manual or a substitute for an inspection.`,
+Build a prioritized maintenance plan with your mechanic and keep receipts. This guide provides general orientation; it is not a workshop manual or a substitute for an inspection.`,
 }));
